@@ -136,3 +136,12 @@ paired items (thin if under 10) with one keyed on discordant pairs (thin if
 under 6) on seeded simulated releases. On seed 7 with 1000 runs the two rules
 gave different decisions in 430 runs (rate 0.43; exact analytic value
 0.404), per `results/1240-discordant-sweep.json`. The shipped rule is unchanged.
+
+## Exact vs normal-approximation verdict (iter 1241)
+
+`releaseflag exact-vs-normal --runs 1000 --seed 7 --out results/1241-exact-vs-normal.json`
+simulates paired comparisons with 6 to 25 discordant pairs. In
+`results/1241-exact-vs-normal.json`, the one-sided normal-approximation
+and exact binomial verdicts differ in 103 of 1000 runs
+(`/exact_vs_normal/verdict_disagreement_rate` 0.103; analytic 0.0974).
+The shipped decision rule is unchanged.

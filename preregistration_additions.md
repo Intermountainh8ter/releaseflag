@@ -92,3 +92,17 @@ Metric: /discordant_sweep/n_verdict_disagreements.
 Expected: near 404 of 1000 runs, range 360 to 450.
 Falsifier: n_verdict_disagreements outside 360 to 450 on seed 7 with 1000
 runs.
+
+## 2026-11-30T19:54:32Z exact-vs-normal proposal:d591b1b671cdba36eea393e84f146e110d889f391fa92fb26ab572b5d3d94257
+
+Hypothesis: on 1000 seeded SIMULATED paired comparisons (discordant count
+uniform on 6..25, each discordant pair favouring the baseline with
+probability 0.7), a one-sided normal-approximation verdict
+(z=(b-c)/sqrt(b+c) above 1.645) and a one-sided exact binomial verdict
+(tail probability at most 0.05) differ in a share of runs near the analytic
+value 0.0974. The shipped decision rule is unchanged.
+
+Metric: /exact_vs_normal/verdict_disagreement_rate.
+Expected: near 0.097, range 0.07 to 0.13.
+Falsifier: verdict_disagreement_rate outside 0.07 to 0.13 on seed 7 with
+1000 runs.
