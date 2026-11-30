@@ -125,6 +125,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate any-fail vs strict-majority-fail gate false-block rate when some tests are defective.
+    DefectGateSim {
+        #[arg(long, default_value_t = 1000)]
+        runs: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Print the version banner and exit.
     Version,
 }
@@ -405,6 +414,32 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag corr-gate-sim --runs {runs} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::DefectGateSim { runs, seed, out } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::defectgate::defect_gate_sim(
+                runs,
+                seed,
+                &[1, 2, 4, 8, 16],
+                &[0.0, 0.05, 0.1, 0.2, 0.3],
+                0.05,
+            );
+            let doc = serde_json::json!({
+                "defective": rep,
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag defect-gate-sim --runs {runs} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

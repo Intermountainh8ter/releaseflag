@@ -19,6 +19,7 @@
 
 pub mod continuity;
 pub mod corrgate;
+pub mod defectgate;
 pub mod exactnormal;
 pub mod mergesim;
 pub mod midp;

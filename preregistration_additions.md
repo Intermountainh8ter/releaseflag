@@ -160,3 +160,19 @@ Metric: /corr/any_block/false_block_rate_at_n_gates_8_rho_0_5.
 Expected: between 0.30 and 0.37, and below the rho=0 rate in the same run.
 Falsifier: a rate at 8 gates and rho=0.5 outside 0.30 to 0.37, or not below the
 rho=0 rate in the same run.
+
+## 2026-11-30T23:43:45Z defect-gate-sim proposal:334de5cdf7b771fc7263fe32fc635f804a107d7669f1f78f81f82b5904ed6e97
+
+Hypothesis: on 1000 seeded SIMULATED healthy releases, where each of k=8
+tests is independently defective with probability 0.2 (a defective test always
+fails) and otherwise flakes with probability 0.05, an any-fail gate
+false-blocks near the analytic 1-(1-0.24)^8, and a strict-majority-fail gate
+false-blocks at a clearly lower rate in the same run. The shipped decision
+rule is unchanged.
+
+Metric: /defective/any_fail/false_block_rate_at_k_8_defect_0_2.
+Expected: near the analytic value, range 0.86 to 0.92, and above the
+majority-gate rate in the same run.
+Falsifier: any-fail false-block rate at k=8 and defect fraction 0.2 outside
+0.86 to 0.92 on seed 7 with 1000 runs, or not above the majority-gate rate in
+the same run.
