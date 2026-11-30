@@ -176,3 +176,17 @@ majority-gate rate in the same run.
 Falsifier: any-fail false-block rate at k=8 and defect fraction 0.2 outside
 0.86 to 0.92 on seed 7 with 1000 runs, or not above the majority-gate rate in
 the same run.
+
+## 2026-11-30T23:51:49Z retry-gate-sim proposal:6e9e698fc633cb31e116ded190e3b1b6e4dae3c53eaa6d7f3cfc4c212425eb0c
+
+Hypothesis: on 1000 seeded SIMULATED tests that fail each run with marginal
+probability 0.3, a retry-until-pass rule over k=4 reruns, where with
+probability rho all reruns share one Bernoulli(0.3) draw and otherwise are
+independent, passes (false pass) at about 1-(rho*q+(1-rho)*q^k) at rho=0.5,
+lower than the independent-runs value at rho=0 in the same run by at least
+0.10. The shipped decision rule is unchanged.
+
+Metric: /retry/any_pass/false_pass_rate_at_k_4_rho_0_5.
+Expected: between 0.826 and 0.866, and at least 0.10 below the rho=0 rate.
+Falsifier: a rate at k=4 and rho=0.5 outside 0.826 to 0.866, or a gap to the
+rho=0 rate smaller than 0.10.
