@@ -133,3 +133,16 @@ Metric: /continuity_vs_exact/verdict_disagreement_rate.
 Expected: equals 0.0.
 Falsifier: any run where the verdicts differ (rate above 0.0) on seed 7 with
 1000 runs.
+
+## 2026-11-30T21:26:13Z merge-sim proposal:76c00d5a5105218e15c5ad455c8d73e69986f4da0aca4e5c876b2ed2dda3b942
+
+Hypothesis: on 1000 seeded SIMULATED healthy releases per source count, where
+each of N independent upstream sources wrongly reports Block with probability
+0.10, an any-block merge false-blocks near the analytic 1-0.9^N, which is
+0.5695 at N=8, while a strict-majority-block merge false-blocks at under 0.01
+at N=8. The shipped decision rule is unchanged.
+
+Metric: /merge/any_block/false_block_rate_at_n_sources_8.
+Expected: near 0.5695, range 0.52 to 0.62.
+Falsifier: any_block false_block_rate at N=8 outside 0.52 to 0.62 on seed 7
+with 1000 runs, or majority false_block_rate at N=8 of 0.01 or more.

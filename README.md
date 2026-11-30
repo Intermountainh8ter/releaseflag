@@ -162,3 +162,12 @@ verdict on 1000 seeded SIMULATED paired comparisons. Verdict disagreement
 rate: 0.0 (0 of 1000 runs; both flagged 378). The exact verdict flags a
 regression in 0.372 of the simulated runs analytically. The shipped decision
 rule is unchanged. Source: `results/1244-continuity-vs-exact.json`.
+
+## Merge simulation (iter 1251, SIMULATED)
+
+`releaseflag merge-sim --runs 1000 --seed 7 --out results/1251-merge-sim.json`
+compares an any-block merge with a strict-majority-block merge over N
+independent upstream sources that each wrongly report Block with probability
+0.10 on a healthy release. At N=8 the any-block false-block rate is 0.586
+(analytic 0.5695) and the strict-majority rate is 0.001. Source:
+`results/1251-merge-sim.json#/merge`. The shipped decision rule is unchanged.

@@ -19,6 +19,7 @@
 
 pub mod continuity;
 pub mod exactnormal;
+pub mod mergesim;
 pub mod midp;
 pub mod missing;
 pub mod rulecompare;
