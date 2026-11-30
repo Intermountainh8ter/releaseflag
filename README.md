@@ -119,3 +119,12 @@ healthy with a 0.05 spurious Block; paired-item counts drawn from
 evidence-first rule gives Hold in 419 of 1000 runs (rate 0.419; analytic
 0.4216), from `results/1233-rule-compare.json#/rule_disagreement/rate`.
 Simulated only; the shipped decision rule is unchanged.
+
+## Boundary sweep (simulated)
+
+`releaseflag boundary-sweep --runs 1000 --seed 7 --out results/1239-boundary-sweep.json`
+reruns the comparison above with the thin boundary at under 10 and at under
+11 paired items. The disagreement rate is 0.419 at under 10 and 0.623 at
+under 11, a rise of 0.204 (analytic 0.4216 and 0.6381), from
+`results/1239-boundary-sweep.json#/boundary_sweep`. Simulated only; the
+shipped decision rule is unchanged.

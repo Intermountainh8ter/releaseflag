@@ -60,3 +60,19 @@ shipped decision rule is unchanged.
 Metric: /rule_disagreement/rate.
 Expected: near 0.4216, range 0.37 to 0.47.
 Falsifier: rate outside 0.37 to 0.47 on seed 7 with 1000 runs.
+
+## 2026-11-30T19:46:32Z boundary-sweep proposal:1b8d4127b600d213a5d06008ecc0ec7e063ddced4f2af95417ec1c39272c0730
+
+Hypothesis: on 1000 seeded SIMULATED releases (3 gates, gate 0 truly
+regressed with detection probability 0.7, two healthy gates with spurious
+Block probability 0.05, paired-item counts uniform on {5,10,20,40}), moving
+the thin boundary from "under 10" to "under 11" makes the 10-pair gates thin
+and raises the max-rank vs evidence-first disagreement rate from near 0.4216
+to near 0.875*0.72925 = 0.6381, a rise of at least 0.15 absolute. The
+shipped decision rule is unchanged.
+
+Metric: /boundary_sweep/rate_thin_below_11.
+Expected: near 0.638, range 0.58 to 0.70, and at least 0.15 above
+rate_thin_below_10.
+Falsifier: rate_thin_below_11 outside 0.58 to 0.70, or less than 0.15 above
+rate_thin_below_10, on seed 7 with 1000 runs.

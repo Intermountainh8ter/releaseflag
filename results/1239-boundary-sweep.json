@@ -1,0 +1,27 @@
+{
+  "boundary_sweep": {
+    "analytic_thin_below_10": 0.42159765624999995,
+    "analytic_thin_below_11": 0.6380937499999999,
+    "rate_thin_below_10": 0.419,
+    "rate_thin_below_11": 0.623,
+    "rise": 0.20400000000000001,
+    "runs": 1000,
+    "thin_below_high": 11,
+    "thin_below_low": 10
+  },
+  "provenance": {
+    "command": "releaseflag boundary-sweep --runs 1000 --seed 7 --out results/1239-boundary-sweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T19:46:33Z",
+    "wall_s": 0.002262591
+  }
+}

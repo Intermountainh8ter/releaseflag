@@ -88,6 +88,42 @@ pub fn rule_compare(
     }
 }
 
+#[derive(Debug, Serialize, PartialEq)]
+pub struct BoundarySweepReport {
+    pub runs: u32,
+    pub thin_below_low: u32,
+    pub thin_below_high: u32,
+    pub rate_thin_below_10: f64,
+    pub rate_thin_below_11: f64,
+    pub analytic_thin_below_10: f64,
+    pub analytic_thin_below_11: f64,
+    pub rise: f64,
+}
+
+/// Run the rule comparison at `thin_below` and `thin_below + 1` on the same seed.
+pub fn boundary_sweep(
+    runs: u32,
+    seed: u64,
+    gates: u32,
+    p_detect: f64,
+    p_false_block: f64,
+    counts: &[u32],
+    thin_below: u32,
+) -> BoundarySweepReport {
+    let lo = rule_compare(runs, seed, gates, p_detect, p_false_block, counts, thin_below);
+    let hi = rule_compare(runs, seed, gates, p_detect, p_false_block, counts, thin_below + 1);
+    BoundarySweepReport {
+        runs,
+        thin_below_low: thin_below,
+        thin_below_high: thin_below + 1,
+        rate_thin_below_10: lo.rate,
+        rate_thin_below_11: hi.rate,
+        analytic_thin_below_10: lo.analytic,
+        analytic_thin_below_11: hi.analytic,
+        rise: hi.rate - lo.rate,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -114,5 +150,13 @@ mod tests {
     fn analytic_matches_spec() {
         let r = rule_compare(1, 1, 3, 0.7, 0.05, &C, 10);
         assert!((r.analytic - 0.4216).abs() < 1e-3);
+    }
+
+    #[test]
+    fn sweep_matches_rule_compare_and_rises() {
+        let b = boundary_sweep(200, 7, 3, 0.7, 0.05, &C, 10);
+        assert_eq!(b.rate_thin_below_10, rule_compare(200, 7, 3, 0.7, 0.05, &C, 10).rate);
+        assert!(b.rate_thin_below_11 >= b.rate_thin_below_10);
+        assert!((b.analytic_thin_below_11 - 0.6381).abs() < 1e-3);
     }
 }
