@@ -153,3 +153,12 @@ the exact one on simulated paired comparisons. On seed 7 with 1000 runs the
 two verdicts differed in 0.095 of runs (95 runs; analytic value 0.08403915512022138),
 all with mid-p flagging a regression that exact did not (n_exact_only 0).
 The shipped decision rule is unchanged. Source: `results/1242-midp-vs-exact.json`.
+
+## Continuity-corrected normal vs exact binomial (simulated, iter 1244)
+
+`releaseflag continuity-vs-exact` compares a one-sided continuity-corrected
+normal verdict (z=(b-c-1)/sqrt(b+c) above 1.645) with the exact binomial
+verdict on 1000 seeded SIMULATED paired comparisons. Verdict disagreement
+rate: 0.0 (0 of 1000 runs; both flagged 378). The exact verdict flags a
+regression in 0.372 of the simulated runs analytically. The shipped decision
+rule is unchanged. Source: `results/1244-continuity-vs-exact.json`.

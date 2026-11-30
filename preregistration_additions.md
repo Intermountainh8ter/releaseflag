@@ -120,3 +120,16 @@ Metric: /midp_vs_exact/verdict_disagreement_rate.
 Expected: near 0.084, range 0.06 to 0.11.
 Falsifier: verdict_disagreement_rate outside 0.06 to 0.11 on seed 7 with
 1000 runs, or any run where exact flags and mid-p does not.
+
+## 2026-11-30T20:08:57Z continuity-vs-exact proposal:4186fccb725c32caca2256efe411e59bebee95ddf24d6ea03cfaced0de5e8c9f
+
+Hypothesis: on 1000 seeded SIMULATED paired comparisons (discordant count
+uniform on 6..25, each discordant pair favouring the baseline with
+probability 0.7), a one-sided continuity-corrected normal verdict
+(z=(b-c-1)/sqrt(b+c) above 1.645) and a one-sided exact binomial verdict
+(tail at most 0.05) never differ. The shipped decision rule is unchanged.
+
+Metric: /continuity_vs_exact/verdict_disagreement_rate.
+Expected: equals 0.0.
+Falsifier: any run where the verdicts differ (rate above 0.0) on seed 7 with
+1000 runs.

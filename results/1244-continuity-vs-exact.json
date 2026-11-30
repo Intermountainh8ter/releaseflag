@@ -1,0 +1,32 @@
+{
+  "continuity_vs_exact": {
+    "alpha": 0.05,
+    "analytic_cells_disagreeing": 0,
+    "analytic_disagreement_rate": 0.0,
+    "n_continuity_regress": 378,
+    "n_exact_regress": 378,
+    "n_max": 25,
+    "n_min": 6,
+    "n_verdict_disagreements": 0,
+    "p_baseline": 0.7,
+    "regress_rate_exact": 0.3720681253908159,
+    "runs": 1000,
+    "verdict_disagreement_rate": 0.0,
+    "z_crit": 1.645
+  },
+  "provenance": {
+    "command": "releaseflag continuity-vs-exact --runs 1000 --seed 7 --out results/1244-continuity-vs-exact.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T20:09:00Z",
+    "wall_s": 0.001353015
+  }
+}
