@@ -171,3 +171,12 @@ independent upstream sources that each wrongly report Block with probability
 0.10 on a healthy release. At N=8 the any-block false-block rate is 0.586
 (analytic 0.5695) and the strict-majority rate is 0.001. Source:
 `results/1251-merge-sim.json#/merge`. The shipped decision rule is unchanged.
+
+## corr-gate-sim (iteration 1271)
+
+Seeded simulation, 1000 runs, seed 7, marginal false-fail rate 0.1 per gate
+held fixed by a shared-shock mixture. At 8 gates the any-block false-block
+rate is 0.332 at rho=0.5 and 0.577 at rho=0 (independent), from
+`results/1271-corr-gate-sim.json`. The shipped decision rule is unchanged.
+
+Reproduce: `cargo run --release --locked -q -- corr-gate-sim --runs 1000 --seed 7 --out results/1271-corr-gate-sim.json`

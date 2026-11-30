@@ -146,3 +146,17 @@ Metric: /merge/any_block/false_block_rate_at_n_sources_8.
 Expected: near 0.5695, range 0.52 to 0.62.
 Falsifier: any_block false_block_rate at N=8 outside 0.52 to 0.62 on seed 7
 with 1000 runs, or majority false_block_rate at N=8 of 0.01 or more.
+
+## 2026-11-30T23:21:00Z corr-gate-sim proposal:9244d145990d7185011819a91907585c29400d10a1c68bb999cb0a465f1e3f40
+
+Hypothesis: on 1000 seeded SIMULATED healthy releases, with each gate's
+marginal false-fail rate held at 0.10 via a shared-shock mixture (with
+probability rho all gates share one Bernoulli(0.10) draw, else independent),
+an any-block rule over 8 gates at rho=0.5 false-blocks near
+rho*p+(1-rho)*(1-0.9^8) = 0.3348, below the independent value 0.5695 shipped
+in 1251. The shipped decision rule is unchanged.
+
+Metric: /corr/any_block/false_block_rate_at_n_gates_8_rho_0_5.
+Expected: between 0.30 and 0.37, and below the rho=0 rate in the same run.
+Falsifier: a rate at 8 gates and rho=0.5 outside 0.30 to 0.37, or not below the
+rho=0 rate in the same run.

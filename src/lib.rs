@@ -18,6 +18,7 @@
 //! removes an incentive to tune the weights until the number flips.
 
 pub mod continuity;
+pub mod corrgate;
 pub mod exactnormal;
 pub mod mergesim;
 pub mod midp;
@@ -238,11 +239,8 @@ mod tests {
         use std::sync::atomic::{AtomicU64, Ordering};
         static COUNTER: AtomicU64 = AtomicU64::new(0);
         let n = COUNTER.fetch_add(1, Ordering::SeqCst);
-        let base = std::env::temp_dir().join(format!(
-            "releaseflag-test-{}-{}",
-            std::process::id(),
-            n
-        ));
+        let base =
+            std::env::temp_dir().join(format!("releaseflag-test-{}-{}", std::process::id(), n));
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(&base).unwrap();
         base
@@ -255,10 +253,7 @@ mod tests {
     }
 
     fn verdict_map(pairs: &[(&str, Outcome)]) -> BTreeMap<String, Outcome> {
-        pairs
-            .iter()
-            .map(|(k, v)| (k.to_string(), *v))
-            .collect()
+        pairs.iter().map(|(k, v)| (k.to_string(), *v)).collect()
     }
 
     #[test]
@@ -492,7 +487,11 @@ mod tests {
     #[test]
     fn deeper_json_path_navigates_nested_object() {
         let dir = tempdir();
-        write_file(&dir, "a.json", r#"{"audit": {"outer": {"verdict": "Attested"}}}"#);
+        write_file(
+            &dir,
+            "a.json",
+            r#"{"audit": {"outer": {"verdict": "Attested"}}}"#,
+        );
         let config = ReleaseConfig {
             name: "r1".into(),
             gates: vec![Gate {

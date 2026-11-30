@@ -109,7 +109,10 @@ mod tests {
 
     #[test]
     fn deterministic() {
-        assert_eq!(midp_vs_exact(200, 3, 6, 25, 0.7, 0.05), midp_vs_exact(200, 3, 6, 25, 0.7, 0.05));
+        assert_eq!(
+            midp_vs_exact(200, 3, 6, 25, 0.7, 0.05),
+            midp_vs_exact(200, 3, 6, 25, 0.7, 0.05)
+        );
     }
 
     #[test]

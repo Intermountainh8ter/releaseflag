@@ -59,13 +59,21 @@ pub fn missing_sweep(cfg: &ReleaseConfig, base: &Path) -> Result<MissingSweep, S
         }
     }
     let mut policies = BTreeMap::new();
-    for (key, pol) in [("error", Policy::Error), ("hold", Policy::Hold), ("block", Policy::Block)] {
+    for (key, pol) in [
+        ("error", Policy::Error),
+        ("hold", Policy::Hold),
+        ("block", Policy::Block),
+    ] {
         let mut rows = Vec::new();
         for s in &subsets {
             let decision = match pol {
                 Policy::Error => None,
                 Policy::Hold | Policy::Block => {
-                    let fill = if pol == Policy::Hold { Outcome::Hold } else { Outcome::Block };
+                    let fill = if pol == Policy::Hold {
+                        Outcome::Hold
+                    } else {
+                        Outcome::Block
+                    };
                     let d = (0..n)
                         .map(|k| if s.contains(&k) { fill } else { outcomes[k] })
                         .max_by_key(|o| match o {
@@ -85,10 +93,18 @@ pub fn missing_sweep(cfg: &ReleaseConfig, base: &Path) -> Result<MissingSweep, S
             });
         }
         let changed_count = rows.iter().filter(|r| r.changed).count();
-        let share = if rows.is_empty() { 0.0 } else { changed_count as f64 / rows.len() as f64 };
+        let share = if rows.is_empty() {
+            0.0
+        } else {
+            changed_count as f64 / rows.len() as f64
+        };
         policies.insert(
             key.to_string(),
-            PolicyResult { subsets: rows, changed_count, decision_change_share: share },
+            PolicyResult {
+                subsets: rows,
+                changed_count,
+                decision_change_share: share,
+            },
         );
     }
     Ok(MissingSweep {

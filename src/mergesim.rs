@@ -51,7 +51,10 @@ pub fn analytic_any(n: u32, p: f64) -> f64 {
 
 /// Analytic P(strictly more than n/2 block).
 pub fn analytic_majority(n: u32, p: f64) -> f64 {
-    (0..=n).filter(|k| 2 * k > n).map(|k| binom_pmf(n, p, k)).sum()
+    (0..=n)
+        .filter(|k| 2 * k > n)
+        .map(|k| binom_pmf(n, p, k))
+        .sum()
 }
 
 pub fn merge_sim(runs: u32, seed: u64, counts: &[u32], p: f64) -> MergeReport {
@@ -106,7 +109,10 @@ mod tests {
         let a = merge_sim(500, 7, &[1, 4, 8], 0.1);
         let b = merge_sim(500, 7, &[1, 4, 8], 0.1);
         assert_eq!(a, b);
-        assert!(a.any_block.false_block_rate_at_n_sources_8 >= a.majority.false_block_rate_at_n_sources_8);
+        assert!(
+            a.any_block.false_block_rate_at_n_sources_8
+                >= a.majority.false_block_rate_at_n_sources_8
+        );
     }
 
     #[test]

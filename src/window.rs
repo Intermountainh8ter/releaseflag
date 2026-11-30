@@ -42,7 +42,14 @@ fn fold(outcomes: &[Outcome]) -> Decision {
         .unwrap_or(Decision::Pass)
 }
 
-pub fn window_sim(runs: u32, seed: u64, gates: u32, p_bad: f64, window: u32, majority: u32) -> WindowReport {
+pub fn window_sim(
+    runs: u32,
+    seed: u64,
+    gates: u32,
+    p_bad: f64,
+    window: u32,
+    majority: u32,
+) -> WindowReport {
     let mut rng = SplitMix(seed);
     let (mut f1, mut fk) = (0u32, 0u32);
     for _ in 0..runs {
@@ -50,9 +57,17 @@ pub fn window_sim(runs: u32, seed: u64, gates: u32, p_bad: f64, window: u32, maj
         let mut windowed = Vec::new();
         for _ in 0..gates {
             let readings: Vec<bool> = (0..window).map(|_| rng.unit() < p_bad).collect();
-            single.push(if readings[0] { Outcome::Block } else { Outcome::Pass });
+            single.push(if readings[0] {
+                Outcome::Block
+            } else {
+                Outcome::Pass
+            });
             let bad = readings.iter().filter(|b| **b).count() as u32;
-            windowed.push(if bad >= majority { Outcome::Block } else { Outcome::Pass });
+            windowed.push(if bad >= majority {
+                Outcome::Block
+            } else {
+                Outcome::Pass
+            });
         }
         if fold(&single) == Decision::Block {
             f1 += 1;
@@ -111,9 +126,17 @@ pub fn miss_sim(
         for g in 0..gates {
             let p = if g == 0 { p_detect } else { p_spurious };
             let readings: Vec<bool> = (0..window).map(|_| rng.unit() < p).collect();
-            single.push(if readings[0] { Outcome::Block } else { Outcome::Pass });
+            single.push(if readings[0] {
+                Outcome::Block
+            } else {
+                Outcome::Pass
+            });
             let bad = readings.iter().filter(|b| **b).count() as u32;
-            windowed.push(if bad >= majority { Outcome::Block } else { Outcome::Pass });
+            windowed.push(if bad >= majority {
+                Outcome::Block
+            } else {
+                Outcome::Pass
+            });
         }
         if fold(&single) != Decision::Block {
             m1 += 1;
@@ -144,7 +167,10 @@ mod tests {
 
     #[test]
     fn deterministic() {
-        assert_eq!(window_sim(200, 7, 3, 0.05, 5, 3), window_sim(200, 7, 3, 0.05, 5, 3));
+        assert_eq!(
+            window_sim(200, 7, 3, 0.05, 5, 3),
+            window_sim(200, 7, 3, 0.05, 5, 3)
+        );
     }
 
     #[test]
@@ -167,7 +193,10 @@ mod tests {
 
     #[test]
     fn miss_deterministic() {
-        assert_eq!(miss_sim(200, 7, 3, 0.7, 0.05, 5, 3), miss_sim(200, 7, 3, 0.7, 0.05, 5, 3));
+        assert_eq!(
+            miss_sim(200, 7, 3, 0.7, 0.05, 5, 3),
+            miss_sim(200, 7, 3, 0.7, 0.05, 5, 3)
+        );
     }
 
     #[test]

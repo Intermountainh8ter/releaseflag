@@ -8,7 +8,11 @@ use releaseflag::{aggregate, Decision, ReleaseConfig};
 use std::path::PathBuf;
 
 #[derive(Parser)]
-#[command(name = "releaseflag", version, about = "Release-time aggregator across the bench suite")]
+#[command(
+    name = "releaseflag",
+    version,
+    about = "Release-time aggregator across the bench suite"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Cmd,
@@ -112,6 +116,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate any-block false-block rate over N correlated gates at a fixed marginal rate.
+    CorrGateSim {
+        #[arg(long, default_value_t = 1000)]
+        runs: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Print the version banner and exit.
     Version,
 }
@@ -146,9 +159,12 @@ fn main() -> anyhow::Result<()> {
             let started_at = chrono_free_now();
             let text = std::fs::read_to_string(&config)?;
             let cfg: ReleaseConfig = serde_json::from_str(&text)?;
-            let base = config.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."));
-            let sweep = releaseflag::missing::missing_sweep(&cfg, &base)
-                .map_err(|e| anyhow::anyhow!(e))?;
+            let base = config
+                .parent()
+                .map(|p| p.to_path_buf())
+                .unwrap_or_else(|| PathBuf::from("."));
+            let sweep =
+                releaseflag::missing::missing_sweep(&cfg, &base).map_err(|e| anyhow::anyhow!(e))?;
             let doc = serde_json::json!({
                 "missing_sweep": sweep,
                 "provenance": {
@@ -208,7 +224,15 @@ fn main() -> anyhow::Result<()> {
         Cmd::RuleCompare { runs, seed, out } => {
             let started = std::time::Instant::now();
             let started_at = chrono_free_now();
-            let rep = releaseflag::rulecompare::rule_compare(runs, seed, 3, 0.7, 0.05, &[5, 10, 20, 40], 10);
+            let rep = releaseflag::rulecompare::rule_compare(
+                runs,
+                seed,
+                3,
+                0.7,
+                0.05,
+                &[5, 10, 20, 40],
+                10,
+            );
             let doc = serde_json::json!({
                 "rule_disagreement": rep,
                 "provenance": {
@@ -228,7 +252,15 @@ fn main() -> anyhow::Result<()> {
         Cmd::BoundarySweep { runs, seed, out } => {
             let started = std::time::Instant::now();
             let started_at = chrono_free_now();
-            let rep = releaseflag::rulecompare::boundary_sweep(runs, seed, 3, 0.7, 0.05, &[5, 10, 20, 40], 10);
+            let rep = releaseflag::rulecompare::boundary_sweep(
+                runs,
+                seed,
+                3,
+                0.7,
+                0.05,
+                &[5, 10, 20, 40],
+                10,
+            );
             let doc = serde_json::json!({
                 "boundary_sweep": rep,
                 "provenance": {
@@ -249,7 +281,15 @@ fn main() -> anyhow::Result<()> {
             let started = std::time::Instant::now();
             let started_at = chrono_free_now();
             let rep = releaseflag::rulecompare::discordant_sweep(
-                runs, seed, 3, 0.7, 0.05, &[5, 10, 20, 40], 0.2, 10, 6,
+                runs,
+                seed,
+                3,
+                0.7,
+                0.05,
+                &[5, 10, 20, 40],
+                0.2,
+                10,
+                6,
             );
             let doc = serde_json::json!({
                 "discordant_sweep": rep,
@@ -270,7 +310,8 @@ fn main() -> anyhow::Result<()> {
         Cmd::ExactVsNormal { runs, seed, out } => {
             let started = std::time::Instant::now();
             let started_at = chrono_free_now();
-            let rep = releaseflag::exactnormal::exact_vs_normal(runs, seed, 6, 25, 0.7, 1.645, 0.05);
+            let rep =
+                releaseflag::exactnormal::exact_vs_normal(runs, seed, 6, 25, 0.7, 1.645, 0.05);
             let doc = serde_json::json!({
                 "exact_vs_normal": rep,
                 "provenance": {
@@ -310,7 +351,8 @@ fn main() -> anyhow::Result<()> {
         Cmd::ContinuityVsExact { runs, seed, out } => {
             let started = std::time::Instant::now();
             let started_at = chrono_free_now();
-            let rep = releaseflag::continuity::continuity_vs_exact(runs, seed, 6, 25, 0.7, 1.645, 0.05);
+            let rep =
+                releaseflag::continuity::continuity_vs_exact(runs, seed, 6, 25, 0.7, 1.645, 0.05);
             let doc = serde_json::json!({
                 "continuity_vs_exact": rep,
                 "provenance": {
@@ -347,6 +389,32 @@ fn main() -> anyhow::Result<()> {
             }
             std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
         }
+        Cmd::CorrGateSim { runs, seed, out } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::corrgate::corr_gate_sim(
+                runs,
+                seed,
+                &[1, 2, 4, 8, 16],
+                &[0.0, 0.25, 0.5, 0.75, 1.0],
+                0.10,
+            );
+            let doc = serde_json::json!({
+                "corr": rep,
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag corr-gate-sim --runs {runs} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
         Cmd::Version => println!("releaseflag {}", env!("CARGO_PKG_VERSION")),
     }
     Ok(())
@@ -368,5 +436,10 @@ fn chrono_free_now() -> String {
     let d = doy - (153 * mp + 2) / 5 + 1;
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
     let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
-    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z", rem / 3600, rem % 3600 / 60, rem % 60)
+    format!(
+        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        rem / 3600,
+        rem % 3600 / 60,
+        rem % 60
+    )
 }

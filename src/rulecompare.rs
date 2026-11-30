@@ -67,7 +67,11 @@ pub fn rule_compare(
             let n = counts[(rng.next_u64() % counts.len() as u64) as usize];
             thin |= n < thin_below;
             let p = if g == 0 { p_detect } else { p_false_block };
-            outs.push(if rng.unit() < p { Outcome::Block } else { Outcome::Pass });
+            outs.push(if rng.unit() < p {
+                Outcome::Block
+            } else {
+                Outcome::Pass
+            });
         }
         if fold(&outs) == Decision::Block && evidence_first(&outs, thin) == Decision::Hold {
             dis += 1;
@@ -110,8 +114,24 @@ pub fn boundary_sweep(
     counts: &[u32],
     thin_below: u32,
 ) -> BoundarySweepReport {
-    let lo = rule_compare(runs, seed, gates, p_detect, p_false_block, counts, thin_below);
-    let hi = rule_compare(runs, seed, gates, p_detect, p_false_block, counts, thin_below + 1);
+    let lo = rule_compare(
+        runs,
+        seed,
+        gates,
+        p_detect,
+        p_false_block,
+        counts,
+        thin_below,
+    );
+    let hi = rule_compare(
+        runs,
+        seed,
+        gates,
+        p_detect,
+        p_false_block,
+        counts,
+        thin_below + 1,
+    );
     BoundarySweepReport {
         runs,
         thin_below_low: thin_below,
@@ -169,7 +189,11 @@ pub fn discordant_sweep(
             thin_a |= n < thin_items_below;
             thin_b |= d < thin_discordant_below;
             let p = if g == 0 { p_detect } else { p_false_block };
-            outs.push(if rng.unit() < p { Outcome::Block } else { Outcome::Pass });
+            outs.push(if rng.unit() < p {
+                Outcome::Block
+            } else {
+                Outcome::Pass
+            });
         }
         if evidence_first(&outs, thin_a) != evidence_first(&outs, thin_b) {
             dis += 1;
@@ -181,7 +205,13 @@ pub fn discordant_sweep(
     let ok_b = counts.iter().map(|c| tail(*c)).sum::<f64>() / m;
     let ok_ab = counts
         .iter()
-        .map(|c| if *c >= thin_items_below { tail(*c) } else { 0.0 })
+        .map(|c| {
+            if *c >= thin_items_below {
+                tail(*c)
+            } else {
+                0.0
+            }
+        })
         .sum::<f64>()
         / m;
     let g = gates as i32;
@@ -204,12 +234,18 @@ mod tests {
 
     #[test]
     fn deterministic() {
-        assert_eq!(rule_compare(200, 7, 3, 0.7, 0.05, &C, 10), rule_compare(200, 7, 3, 0.7, 0.05, &C, 10));
+        assert_eq!(
+            rule_compare(200, 7, 3, 0.7, 0.05, &C, 10),
+            rule_compare(200, 7, 3, 0.7, 0.05, &C, 10)
+        );
     }
 
     #[test]
     fn no_thin_gates_never_disagree() {
-        assert_eq!(rule_compare(200, 1, 3, 0.7, 0.05, &[20, 40], 10).disagreements, 0);
+        assert_eq!(
+            rule_compare(200, 1, 3, 0.7, 0.05, &[20, 40], 10).disagreements,
+            0
+        );
     }
 
     #[test]
@@ -227,7 +263,10 @@ mod tests {
     #[test]
     fn sweep_matches_rule_compare_and_rises() {
         let b = boundary_sweep(200, 7, 3, 0.7, 0.05, &C, 10);
-        assert_eq!(b.rate_thin_below_10, rule_compare(200, 7, 3, 0.7, 0.05, &C, 10).rate);
+        assert_eq!(
+            b.rate_thin_below_10,
+            rule_compare(200, 7, 3, 0.7, 0.05, &C, 10).rate
+        );
         assert!(b.rate_thin_below_11 >= b.rate_thin_below_10);
         assert!((b.analytic_thin_below_11 - 0.6381).abs() < 1e-3);
     }
