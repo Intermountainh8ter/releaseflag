@@ -1,0 +1,30 @@
+{
+  "midp_vs_exact": {
+    "alpha": 0.05,
+    "analytic_disagreement_rate": 0.08403915512022138,
+    "n_exact_only": 0,
+    "n_exact_regress": 378,
+    "n_max": 25,
+    "n_midp_regress": 473,
+    "n_min": 6,
+    "n_verdict_disagreements": 95,
+    "p_baseline": 0.7,
+    "runs": 1000,
+    "verdict_disagreement_rate": 0.095
+  },
+  "provenance": {
+    "command": "releaseflag midp-vs-exact --runs 1000 --seed 7 --out results/1242-midp-vs-exact.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T19:58:39Z",
+    "wall_s": 0.002462858
+  }
+}

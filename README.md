@@ -145,3 +145,11 @@ simulates paired comparisons with 6 to 25 discordant pairs. In
 and exact binomial verdicts differ in 103 of 1000 runs
 (`/exact_vs_normal/verdict_disagreement_rate` 0.103; analytic 0.0974).
 The shipped decision rule is unchanged.
+
+## Mid-p vs exact binomial (simulated, iter 1242)
+
+`releaseflag midp-vs-exact` compares a one-sided mid-p binomial verdict with
+the exact one on simulated paired comparisons. On seed 7 with 1000 runs the
+two verdicts differed in 0.095 of runs (95 runs; analytic value 0.08403915512022138),
+all with mid-p flagging a regression that exact did not (n_exact_only 0).
+The shipped decision rule is unchanged. Source: `results/1242-midp-vs-exact.json`.

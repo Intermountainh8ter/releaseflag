@@ -106,3 +106,17 @@ Metric: /exact_vs_normal/verdict_disagreement_rate.
 Expected: near 0.097, range 0.07 to 0.13.
 Falsifier: verdict_disagreement_rate outside 0.07 to 0.13 on seed 7 with
 1000 runs.
+
+## 2026-11-30T19:58:32Z midp-vs-exact proposal:d6faee270cc7e6cdc0541fc8ab668dcb86d527a650ed5dc0789f096fb52c569d
+
+Hypothesis: on 1000 seeded SIMULATED paired comparisons (discordant count
+uniform on 6..25, each discordant pair favouring the baseline with
+probability 0.7), a one-sided mid-p binomial verdict (mid-p tail at most
+0.05) and a one-sided exact binomial verdict (tail at most 0.05) differ in a
+share of runs near the analytic value 0.0840, always with mid-p flagging a
+regression that exact does not. The shipped decision rule is unchanged.
+
+Metric: /midp_vs_exact/verdict_disagreement_rate.
+Expected: near 0.084, range 0.06 to 0.11.
+Falsifier: verdict_disagreement_rate outside 0.06 to 0.11 on seed 7 with
+1000 runs, or any run where exact flags and mid-p does not.

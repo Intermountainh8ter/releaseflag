@@ -18,6 +18,7 @@
 //! removes an incentive to tune the weights until the number flips.
 
 pub mod exactnormal;
+pub mod midp;
 pub mod missing;
 pub mod rulecompare;
 pub mod window;
