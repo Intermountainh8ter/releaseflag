@@ -76,3 +76,19 @@ Expected: near 0.638, range 0.58 to 0.70, and at least 0.15 above
 rate_thin_below_10.
 Falsifier: rate_thin_below_11 outside 0.58 to 0.70, or less than 0.15 above
 rate_thin_below_10, on seed 7 with 1000 runs.
+
+## 2026-11-30T19:50:16Z discordant-sweep proposal:1ee2fa9a9a0096fff446effa7f15dcaec1fde2b1047eaec64f6b91ca10cb3fc0
+
+Hypothesis: on 1000 seeded SIMULATED releases (3 gates, gate 0 truly
+regressed with detection probability 0.7, two healthy gates with spurious
+Block probability 0.05, paired-item count per gate uniform on {5,10,20,40},
+each pair discordant with probability 0.2), the total-items evidence-first
+rule (any gate under 10 items gives Hold) and the discordant-pair
+evidence-first rule (any gate under 6 discordant pairs gives Hold) give
+different decisions in a share of runs near 0.404. The shipped decision rule
+is unchanged. The report also carries an exact binomial analytic value.
+
+Metric: /discordant_sweep/n_verdict_disagreements.
+Expected: near 404 of 1000 runs, range 360 to 450.
+Falsifier: n_verdict_disagreements outside 360 to 450 on seed 7 with 1000
+runs.

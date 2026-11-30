@@ -124,6 +124,78 @@ pub fn boundary_sweep(
     }
 }
 
+#[derive(Debug, Serialize, PartialEq)]
+pub struct DiscordantSweepReport {
+    pub runs: u32,
+    pub p_discordant: f64,
+    pub thin_items_below: u32,
+    pub thin_discordant_below: u32,
+    pub n_verdict_disagreements: u32,
+    pub rate: f64,
+    pub analytic: f64,
+}
+
+fn binom_tail_ge(n: u32, p: f64, k: u32) -> f64 {
+    let mut pmf = (1.0 - p).powi(n as i32);
+    let mut cdf = 0.0;
+    for i in 0..k.min(n + 1) {
+        cdf += pmf;
+        pmf *= (n - i) as f64 / (i + 1) as f64 * p / (1.0 - p);
+    }
+    1.0 - cdf
+}
+
+/// Compare an evidence-first rule keyed on total paired items with one keyed on discordant pairs.
+#[allow(clippy::too_many_arguments)]
+pub fn discordant_sweep(
+    runs: u32,
+    seed: u64,
+    gates: u32,
+    p_detect: f64,
+    p_false_block: f64,
+    counts: &[u32],
+    p_discordant: f64,
+    thin_items_below: u32,
+    thin_discordant_below: u32,
+) -> DiscordantSweepReport {
+    let mut rng = SplitMix(seed);
+    let mut dis = 0u32;
+    for _ in 0..runs {
+        let mut outs = Vec::new();
+        let (mut thin_a, mut thin_b) = (false, false);
+        for g in 0..gates {
+            let n = counts[(rng.next_u64() % counts.len() as u64) as usize];
+            let d = (0..n).filter(|_| rng.unit() < p_discordant).count() as u32;
+            thin_a |= n < thin_items_below;
+            thin_b |= d < thin_discordant_below;
+            let p = if g == 0 { p_detect } else { p_false_block };
+            outs.push(if rng.unit() < p { Outcome::Block } else { Outcome::Pass });
+        }
+        if evidence_first(&outs, thin_a) != evidence_first(&outs, thin_b) {
+            dis += 1;
+        }
+    }
+    let m = counts.len() as f64;
+    let ok_a = counts.iter().filter(|c| **c >= thin_items_below).count() as f64 / m;
+    let tail = |n: u32| binom_tail_ge(n, p_discordant, thin_discordant_below);
+    let ok_b = counts.iter().map(|c| tail(*c)).sum::<f64>() / m;
+    let ok_ab = counts
+        .iter()
+        .map(|c| if *c >= thin_items_below { tail(*c) } else { 0.0 })
+        .sum::<f64>()
+        / m;
+    let g = gates as i32;
+    DiscordantSweepReport {
+        runs,
+        p_discordant,
+        thin_items_below,
+        thin_discordant_below,
+        n_verdict_disagreements: dis,
+        rate: dis as f64 / runs.max(1) as f64,
+        analytic: ok_a.powi(g) + ok_b.powi(g) - 2.0 * ok_ab.powi(g),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,5 +230,25 @@ mod tests {
         assert_eq!(b.rate_thin_below_10, rule_compare(200, 7, 3, 0.7, 0.05, &C, 10).rate);
         assert!(b.rate_thin_below_11 >= b.rate_thin_below_10);
         assert!((b.analytic_thin_below_11 - 0.6381).abs() < 1e-3);
+    }
+
+    #[test]
+    fn discordant_deterministic_and_analytic_sane() {
+        let a = discordant_sweep(300, 7, 3, 0.7, 0.05, &C, 0.2, 10, 6);
+        assert_eq!(a, discordant_sweep(300, 7, 3, 0.7, 0.05, &C, 0.2, 10, 6));
+        assert!(a.analytic > 0.0 && a.analytic < 1.0);
+    }
+
+    #[test]
+    fn discordant_all_pairs_discordant_agree_when_items_not_thin() {
+        let r = discordant_sweep(100, 1, 3, 0.7, 0.05, &[40], 1.0, 10, 6);
+        assert_eq!(r.n_verdict_disagreements, 0);
+    }
+
+    #[test]
+    fn binom_tail_edges() {
+        assert!((binom_tail_ge(10, 0.2, 0) - 1.0).abs() < 1e-12);
+        assert!((binom_tail_ge(5, 0.2, 6)).abs() < 1e-12);
+        assert!((binom_tail_ge(1, 0.5, 1) - 0.5).abs() < 1e-12);
     }
 }

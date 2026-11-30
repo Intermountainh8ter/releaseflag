@@ -128,3 +128,11 @@ reruns the comparison above with the thin boundary at under 10 and at under
 under 11, a rise of 0.204 (analytic 0.4216 and 0.6381), from
 `results/1239-boundary-sweep.json#/boundary_sweep`. Simulated only; the
 shipped decision rule is unchanged.
+
+## Discordant-pair sweep (simulation)
+
+`releaseflag discordant-sweep` compares an evidence-first rule keyed on total
+paired items (thin if under 10) with one keyed on discordant pairs (thin if
+under 6) on seeded simulated releases. On seed 7 with 1000 runs the two rules
+gave different decisions in 430 runs (rate 0.43; exact analytic value
+0.404), per `results/1240-discordant-sweep.json`. The shipped rule is unchanged.

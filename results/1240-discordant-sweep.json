@@ -1,0 +1,26 @@
+{
+  "discordant_sweep": {
+    "analytic": 0.40425674425056624,
+    "n_verdict_disagreements": 430,
+    "p_discordant": 0.2,
+    "rate": 0.43,
+    "runs": 1000,
+    "thin_discordant_below": 6,
+    "thin_items_below": 10
+  },
+  "provenance": {
+    "command": "releaseflag discordant-sweep --runs 1000 --seed 7 --out results/1240-discordant-sweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T19:50:19Z",
+    "wall_s": 0.000740426
+  }
+}
