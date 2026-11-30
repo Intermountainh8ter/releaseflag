@@ -18,6 +18,7 @@
 //! removes an incentive to tune the weights until the number flips.
 
 pub mod missing;
+pub mod rulecompare;
 pub mod window;
 
 use serde::{Deserialize, Serialize};

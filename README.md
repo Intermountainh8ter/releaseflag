@@ -109,3 +109,13 @@ bad. On 1000 seeded runs the single-reading rule failed to reach Block in
 a share of 0.277 (analytic 0.27075) and the 5-reading 3-of-5 window in
 0.153, from `results/1222-miss-sim.json`. The window lowers misses less
 than half-way relative to its effect on false blocks.
+
+## Rule comparison (simulated)
+
+`releaseflag rule-compare --runs 1000 --seed 7 --out results/1233-rule-compare.json`
+simulates 3 gates (one truly regressed, detected with probability 0.7; two
+healthy with a 0.05 spurious Block; paired-item counts drawn from
+{5,10,20,40}, thin if under 10). The max-rank rule gives Block where an
+evidence-first rule gives Hold in 419 of 1000 runs (rate 0.419; analytic
+0.4216), from `results/1233-rule-compare.json#/rule_disagreement/rate`.
+Simulated only; the shipped decision rule is unchanged.

@@ -45,3 +45,18 @@ Expected: near 0.2708, range 0.22 to 0.32; false_pass_rate_k5 near 0.163,
 below k1 and above 0.5 times k1.
 Falsifier: false_pass_rate_k1 outside 0.22 to 0.32, or false_pass_rate_k5
 at or below half of false_pass_rate_k1, or not below false_pass_rate_k1.
+
+## 2026-11-30T19:17:16Z rule-compare proposal:8913f2a97e8587466d883c02c18721ceb184373e4e3121278cfd57d85116c2cc
+
+Hypothesis: on 1000 seeded SIMULATED releases of a 3-gate config where gate 0
+has a true regression detected with probability 0.7 per run, the two healthy
+gates give a spurious Block with probability 0.05, and each gate's
+paired-item count is drawn uniformly from {5,10,20,40} (thin if under 10),
+the max-rank rule and an evidence-first rule (any thin gate gives Hold,
+otherwise max-rank) disagree (max-rank gives Block, evidence-first gives
+Hold) in a share of runs near (1-0.75^3)*(1-0.3*0.95^2) = 0.4216. The
+shipped decision rule is unchanged.
+
+Metric: /rule_disagreement/rate.
+Expected: near 0.4216, range 0.37 to 0.47.
+Falsifier: rate outside 0.37 to 0.47 on seed 7 with 1000 runs.
