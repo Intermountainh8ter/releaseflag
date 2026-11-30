@@ -101,3 +101,11 @@ Result (seed 7, simulated, not real release data): a single reading flipped
 the aggregate to Block in 0.136 of runs (analytic 0.1426250000000001); a
 3-of-5 majority window flipped in 0.005. Source:
 `results/758-window-sim.json`.
+
+## Miss simulation (iter 1222)
+
+`releaseflag miss-sim` simulates 3-gate releases where one gate is truly
+bad. On 1000 seeded runs the single-reading rule failed to reach Block in
+a share of 0.277 (analytic 0.27075) and the 5-reading 3-of-5 window in
+0.153, from `results/1222-miss-sim.json`. The window lowers misses less
+than half-way relative to its effect on false blocks.

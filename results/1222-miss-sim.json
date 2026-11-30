@@ -1,0 +1,30 @@
+{
+  "miss": {
+    "analytic_k1": 0.27075000000000005,
+    "false_pass_k1": 277,
+    "false_pass_k5": 153,
+    "false_pass_rate_k1": 0.277,
+    "false_pass_rate_k5": 0.153,
+    "gates": 3,
+    "majority": 3,
+    "p_detect": 0.7,
+    "p_spurious": 0.05,
+    "runs": 1000,
+    "window": 5
+  },
+  "provenance": {
+    "command": "releaseflag miss-sim --runs 1000 --seed 7 --out results/1222-miss-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T18:27:18Z",
+    "wall_s": 0.000471229
+  }
+}

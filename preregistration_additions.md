@@ -29,3 +29,19 @@ Expected: near 0.1426, range 0.11 to 0.18; flip_rate_k5 below one tenth of
 flip_rate_k1.
 Falsifier: flip_rate_k1 outside 0.11 to 0.18, or flip_rate_k5 at least one
 tenth of flip_rate_k1.
+
+## 2026-11-30T18:27:10Z miss-sim proposal:eb3f8fda3aeab80a1fbcbe4150ce6334b4a7b59539c7f117865b6c100f6dbcc2
+
+Hypothesis: on 1000 seeded SIMULATED releases of a 3-gate config where one
+gate is truly bad and each reading detects it with probability 0.7, while
+the two healthy gates each give a spurious Block with probability 0.05 per
+reading, the single-reading rule fails to reach Block in a share near
+0.3*0.95^2 = 0.2708, and the 5-reading 3-of-5 window lowers that share but
+to more than half of the single-reading share. The window fixes false
+blocks much more than it fixes misses. The decision rule is unchanged.
+
+Metric: /miss/false_pass_rate_k1.
+Expected: near 0.2708, range 0.22 to 0.32; false_pass_rate_k5 near 0.163,
+below k1 and above 0.5 times k1.
+Falsifier: false_pass_rate_k1 outside 0.22 to 0.32, or false_pass_rate_k5
+at or below half of false_pass_rate_k1, or not below false_pass_rate_k1.
