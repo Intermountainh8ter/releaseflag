@@ -190,3 +190,18 @@ Metric: /retry/any_pass/false_pass_rate_at_k_4_rho_0_5.
 Expected: between 0.826 and 0.866, and at least 0.10 below the rho=0 rate.
 Falsifier: a rate at k=4 and rho=0.5 outside 0.826 to 0.866, or a gap to the
 rho=0 rate smaller than 0.10.
+
+## 2026-11-30T23:59:02Z oblivious-gate-sim proposal:1774e11f6c7e01c52ade3a07bb45195eb429cc4fd777144c2068e6bf8e0c0634
+
+Hypothesis: on 2000 seeded SIMULATED releases, half truly bad and half
+healthy, an any-block aggregate over 8 gates that each ignore the release and
+emit Block with probability 0.1 catches bad releases and false-blocks healthy
+ones at the same rate near 1-0.9^8, so its Youden J (catch rate minus
+false-block rate) is within 0.06 of zero. The shipped decision rule is
+unchanged.
+
+Metric: /oblivious/any_block/youden_j_at_n_gates_8.
+Expected: near 0, range -0.06 to 0.06.
+Falsifier: a Youden J at 8 oblivious gates outside -0.06 to 0.06 on seed 7
+with 2000 releases, or a catch rate more than 0.06 away from the false-block
+rate in the same run.

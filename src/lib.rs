@@ -24,6 +24,7 @@ pub mod exactnormal;
 pub mod mergesim;
 pub mod midp;
 pub mod missing;
+pub mod oblivious;
 pub mod retrygate;
 pub mod rulecompare;
 pub mod window;
