@@ -215,6 +215,71 @@ pub fn tost_gate_sim(
     }
 }
 
+#[derive(Debug, Serialize, PartialEq)]
+pub struct DataMarginReport {
+    pub releases: u32,
+    pub run_sd: f64,
+    pub intended_margin: f64,
+    pub margin_sd_multiple: f64,
+    pub alpha: f64,
+    pub run_counts: Vec<u32>,
+    pub false_equivalent_rate_data_margin: BTreeMap<String, f64>,
+    pub false_equivalent_rate_fixed_margin: BTreeMap<String, f64>,
+    pub mean_data_margin: BTreeMap<String, f64>,
+}
+
+/// TOST pass with the margin set to `k` times the pooled sample SD of the same data.
+fn decide_data_margin(base: &[f64], cand: &[f64], k: f64, alpha: f64) -> (bool, f64) {
+    let (_, vb) = mean_var(base);
+    let (_, vc) = mean_var(cand);
+    let margin = k * ((vb + vc) / 2.0).sqrt();
+    let (_, pass) = decide(base, cand, margin, alpha);
+    (pass, margin)
+}
+
+/// Candidate is worse than baseline by exactly `intended`; compare a fixed margin
+/// (`intended`) with a margin of `k` times the observed pooled SD.
+pub fn tost_data_margin_sim(
+    releases: u32,
+    seed: u64,
+    counts: &[u32],
+    sd: f64,
+    intended: f64,
+    k: f64,
+    alpha: f64,
+) -> DataMarginReport {
+    let mut rng = SplitMix(seed);
+    let (mut dm, mut fm, mut mm) = (BTreeMap::new(), BTreeMap::new(), BTreeMap::new());
+    for &n in counts {
+        let key = format!("runs_{n}");
+        let n = n as usize;
+        let (mut dp, mut fp, mut msum) = (0u32, 0u32, 0.0);
+        for _ in 0..releases {
+            let base: Vec<f64> = (0..n).map(|_| 0.8 + sd * rng.normal()).collect();
+            let cand: Vec<f64> = (0..n).map(|_| 0.8 - intended + sd * rng.normal()).collect();
+            let (p, m) = decide_data_margin(&base, &cand, k, alpha);
+            dp += p as u32;
+            msum += m;
+            fp += decide(&base, &cand, intended, alpha).1 as u32;
+        }
+        let r = releases as f64;
+        dm.insert(key.clone(), dp as f64 / r);
+        fm.insert(key.clone(), fp as f64 / r);
+        mm.insert(key, msum / r);
+    }
+    DataMarginReport {
+        releases,
+        run_sd: sd,
+        intended_margin: intended,
+        margin_sd_multiple: k,
+        alpha,
+        run_counts: counts.to_vec(),
+        false_equivalent_rate_data_margin: dm,
+        false_equivalent_rate_fixed_margin: fm,
+        mean_data_margin: mm,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -233,5 +298,17 @@ mod tests {
         assert_eq!(a, b);
         assert!(a.false_pass_rate_at_margin["tost"]["runs_5"] < 0.08);
         assert!(a.false_pass_rate_at_margin["naive"]["runs_5"] > 0.4);
+    }
+
+    #[test]
+    fn data_margin_deterministic_and_wider_than_fixed() {
+        let a = tost_data_margin_sim(1000, 7, &[20], 0.03, 0.02, 1.0, 0.05);
+        let b = tost_data_margin_sim(1000, 7, &[20], 0.03, 0.02, 1.0, 0.05);
+        assert_eq!(a, b);
+        assert!(a.mean_data_margin["runs_20"] > 0.02);
+        assert!(
+            a.false_equivalent_rate_data_margin["runs_20"]
+                > a.false_equivalent_rate_fixed_margin["runs_20"]
+        );
     }
 }

@@ -179,6 +179,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a TOST gate whose margin is derived from the data against a fixed margin.
+    TostDataMarginSim {
+        #[arg(long, default_value_t = 20000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Print the version banner and exit.
     Version,
 }
@@ -627,6 +636,41 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag tost-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::TostDataMarginSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::tost::tost_data_margin_sim(
+                releases,
+                seed,
+                &[3, 5, 10, 20],
+                0.03,
+                0.02,
+                1.0,
+                0.05,
+            );
+            let doc = serde_json::json!({
+                "false_equivalent_rate_data_margin": rep.false_equivalent_rate_data_margin,
+                "false_equivalent_rate_fixed_margin": rep.false_equivalent_rate_fixed_margin,
+                "mean_data_margin": rep.mean_data_margin,
+                "config": {"releases": rep.releases, "run_sd": rep.run_sd, "intended_margin": rep.intended_margin, "margin_sd_multiple": rep.margin_sd_multiple, "alpha": rep.alpha, "run_counts": rep.run_counts},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("cargo run --release --locked -q -- tost-data-margin-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

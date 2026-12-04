@@ -276,3 +276,24 @@ and the naive rule's was 0.85825, so the false-pass hypothesis held. TOST
 power at zero true gap with 5 runs per arm was 0.0036, below 0.50, so the
 power hypothesis held (the gate is very conservative at small run counts). See
 results/1700-tost-gate-sim.json.
+
+## 2026-12-04T13:48:51Z tost-data-margin-sim proposal:5942317b7271f7b70eb2eaf9d2447b9ee2d052e73af22b1ab9d5ce8d73bc9895
+
+Hypothesis: in a seeded SIMULATION (20000 releases per run count, seed 7) with
+Gaussian per-run scores (run sd 0.03) and candidate true score worse than
+baseline by exactly the intended margin 0.02, a Welch TOST gate (alpha 0.05)
+whose margin is 1.0 times the pooled sample SD falsely passes the candidate in
+at least 15% of releases at 20 runs per arm, which is more than the
+fixed-margin TOST false-pass rate at the same setting (0.04285 in
+results/1700-tost-gate-sim.json). The shipped decision rule is unchanged.
+
+Metric: /false_equivalent_rate_data_margin/runs_20.
+Expected: increases to at least 0.15 (range 0.15 to 0.5).
+Falsifier: a data-margin false-equivalent rate below 0.15 at 20 runs per arm on
+seed 7 with 20000 releases, or one not above the fixed-margin rate at the same
+run count in the same results file.
+
+Result (tost-data-margin-sim): at 20 runs per arm the data-margin
+false-equivalent rate was 0.26535 against 0.0459 for the fixed margin, so the
+hypothesis held. At 3 and 5 runs per arm the data-margin rate was 0.0. See
+results/1705-tost-data-margin-sim.json.
