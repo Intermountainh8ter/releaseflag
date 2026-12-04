@@ -29,6 +29,7 @@ pub mod oblivious;
 pub mod peeking;
 pub mod retrygate;
 pub mod rulecompare;
+pub mod tost;
 pub mod window;
 
 use serde::{Deserialize, Serialize};

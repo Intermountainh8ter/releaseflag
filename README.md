@@ -193,3 +193,12 @@ between 0.065 and 0.115. Measured
 predicted). Single look: 0.0545; 20 looks: 0.232. The Bonferroni-split arm
 gives 0.0425 at 5 looks, within the predicted bound of 0.06. Simulation only;
 the shipped decision rule is unchanged.
+
+## TOST non-inferiority gate simulation (iteration 1700)
+
+`releaseflag tost-gate-sim` simulates releases where the candidate is worse
+than the baseline by exactly the margin 0.02, with run-to-run sd 0.03. At 5
+runs per arm the naive "no significant Welch difference" rule falsely passed
+0.85825 of releases and a TOST gate 0.0023; TOST power at zero true gap with 5
+runs per arm was 0.0036. Source: `results/1700-tost-gate-sim.json`. Simulated
+data only; the shipped decision rule is unchanged.

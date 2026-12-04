@@ -251,3 +251,28 @@ and every look count was at most 0.0265, so the false-block hypothesis held.
 At true rate 0.13 the e-process 5-look detection rate was 0.603 against 0.9465
 for the fixed z gate, so the detection-cost hypothesis also held. See
 results/1659-eprocess-gate-sim.json.
+
+## 2026-12-04T13:26:37Z tost-gate-sim proposal:87fbd46e4b9d8382aed749a0c19758499beeff6cf94a3fa8cd1088f1ad7e0420
+
+Hypothesis: in a seeded SIMULATION (20000 releases per run count, seed 7) where
+each arm's per-run score is Gaussian with run-to-run sd 0.03 and the
+candidate's true score is worse than the baseline by exactly the margin 0.02,
+a TOST non-inferiority gate (one-sided Welch t tests, alpha 0.05, margin 0.02)
+with 5 runs per arm falsely passes the candidate in at most 6% of releases,
+while the naive rule (pass when a two-sided Welch t-test at alpha 0.05 is
+non-significant) falsely passes in at least 50% at 5 runs per arm; and TOST
+power at a true gap of zero with 5 runs per arm is below 50%. Run counts
+3, 5, 10, 20. Student-t quantiles come from an in-crate incomplete-beta
+implementation (no new dependency). The shipped decision rule is unchanged.
+
+Metric: /false_pass_rate_at_margin/tost/runs_5.
+Expected: at most 0.06 (range 0 to 0.06); naive rate at least 0.50.
+Falsifier: a TOST false-pass rate above 0.065 at 5 runs per arm on seed 7 with
+20000 releases, a naive false-pass rate below 0.50 at 5 runs per arm, or TOST
+power at zero true gap with 5 runs per arm of 0.50 or more.
+
+Result (tost-gate-sim): at 5 runs per arm the TOST false-pass rate was 0.0023
+and the naive rule's was 0.85825, so the false-pass hypothesis held. TOST
+power at zero true gap with 5 runs per arm was 0.0036, below 0.50, so the
+power hypothesis held (the gate is very conservative at small run counts). See
+results/1700-tost-gate-sim.json.

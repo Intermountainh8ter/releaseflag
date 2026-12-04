@@ -1,0 +1,58 @@
+{
+  "config": {
+    "alpha": 0.05,
+    "margin": 0.02,
+    "note": "naive entry is its pass rate at zero true gap",
+    "releases": 20000,
+    "run_counts": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "run_sd": 0.03
+  },
+  "false_pass_rate_at_margin": {
+    "naive": {
+      "runs_10": 0.70785,
+      "runs_20": 0.46245,
+      "runs_3": 0.92905,
+      "runs_5": 0.85825
+    },
+    "tost": {
+      "runs_10": 0.0085,
+      "runs_20": 0.04285,
+      "runs_3": 0.00235,
+      "runs_5": 0.0023
+    }
+  },
+  "power_at_zero_gap": {
+    "naive": {
+      "runs_10": 0.95165,
+      "runs_20": 0.9505,
+      "runs_3": 0.96365,
+      "runs_5": 0.95325
+    },
+    "tost": {
+      "runs_10": 0.02525,
+      "runs_20": 0.33335,
+      "runs_3": 0.0034,
+      "runs_5": 0.0036
+    }
+  },
+  "provenance": {
+    "command": "releaseflag tost-gate-sim --releases 20000 --seed 7 --out results/1700-tost-gate-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T13:26:43Z",
+    "wall_s": 7.812979101
+  }
+}
