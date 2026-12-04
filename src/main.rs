@@ -161,6 +161,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a likelihood-ratio e-process gate under peeking, beside the fixed z gate.
+    EprocessGateSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Print the version banner and exit.
     Version,
 }
@@ -549,6 +558,39 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag peeking-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::EprocessGateSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::eprocess::eprocess_gate_sim(
+                releases,
+                seed,
+                &[1, 2, 5, 10, 20],
+                1000,
+                0.1,
+                0.15,
+                0.13,
+                0.05,
+            );
+            let doc = serde_json::json!({
+                "eprocess": rep,
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag eprocess-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

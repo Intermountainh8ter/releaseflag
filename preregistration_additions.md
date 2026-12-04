@@ -227,3 +227,27 @@ Result (peeking-gate-sim): 5-look false-block rate 0.151, outside the
 pre-registered 0.065 to 0.115, so the range hypothesis is refuted; the gap to
 the 1-look rate (0.0545) and the Bonferroni 5-look rate (0.0425) were as
 predicted. See results/1657-peeking-gate-sim.json.
+
+## 2026-12-04T10:34:16Z eprocess-gate-sim proposal:a41f05effaa29235ed3f645dd3a217c31362d8f2a264789045d1a285808e54c2
+
+Hypothesis: on 2000 seeded SIMULATED releases with true failure rate equal to
+the baseline 0.1, 1000 observations per release and alpha 0.05, a Bernoulli
+likelihood-ratio e-process (alternative rate 0.15, block when e >= 20 at any
+look) keeps the false-block rate at or below 0.05 at every look count in
+1, 2, 5, 10, 20 (Ville's inequality), while at a true failure rate of 0.13 its
+5-look detection rate is lower than the fixed-horizon 5-look z gate's
+detection rate in the same run. The shipped decision rule is unchanged.
+
+Metric: /eprocess/false_block_rate_at_looks_5.
+Expected: decreases to at most 0.05 (range 0 to 0.05), well below the
+fixed-horizon 0.151 from iteration 1657.
+Falsifier: an e-process 5-look false-block rate above 0.065 on seed 7 with
+2000 releases, or any look count above 0.065, or an e-process detection rate
+at true rate 0.13 that is not lower than the fixed-gate 5-look detection
+rate.
+
+Result (eprocess-gate-sim): the e-process 5-look false-block rate was 0.0125,
+and every look count was at most 0.0265, so the false-block hypothesis held.
+At true rate 0.13 the e-process 5-look detection rate was 0.603 against 0.9465
+for the fixed z gate, so the detection-cost hypothesis also held. See
+results/1659-eprocess-gate-sim.json.
