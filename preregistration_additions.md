@@ -385,3 +385,23 @@ Result (paired-noise-sim): at e=0.05 the paired z gate falsely blocked 0.0565 of
 unchanged releases and the fixed-baseline z gate 0.994, so the hypothesis held.
 At e=0 the rates were 0.0505 (paired) and 0.054 (fixed); at e=0.1 they were
 0.0625 and 1. See results/1732-paired-noise-sim.json.
+
+## 2026-12-04T17:49:39Z judge-drift-sim proposal:79f8c9176a2be4520febb574f4498293517d57d2ee4950b75396b4b67422ab93
+
+Hypothesis: in a seeded SIMULATION (2000 releases, seed 7, 1000 trials per arm,
+true failure rate 0.10 on both arms, one-sided alpha 0.05, one final look), a
+per-run judge offset drawn from N(0, 0.01) is added to the observed failure
+rate. When baseline and candidate are judged in different runs (independent
+offsets) the pooled two-proportion z gate falsely blocks an unchanged release
+at a rate between 0.10 and 0.16. When both arms share a run (one shared offset,
+baseline re-scored) the same gate stays between 0.03 and 0.08, because the
+offset cancels. The shipped decision rule is unchanged.
+
+Metric: /false_block_rate_by_offset_sd/sd_0.01/cross_day_z.
+Expected: between 0.10 and 0.16.
+Falsifier: a cross_day_z rate at sd 0.01 outside 0.10 to 0.16 at seed 7, or a
+same_run_z rate at sd 0.01 outside 0.03 to 0.08.
+
+Result (judge-drift-sim): at sd 0.01 the cross-day z gate falsely blocked 0.13
+of unchanged releases and the same-run gate 0.049, so the hypothesis held. At
+sd 0 they were 0.0525 and 0.044. See results/1736-judge-drift-sim.json.

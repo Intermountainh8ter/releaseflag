@@ -179,6 +179,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a per-run judge offset: cross-day z gate vs same-run re-scored z gate.
+    JudgeDriftSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate symmetric label flipping on both arms: paired two-proportion z gate vs fixed-baseline z gate.
     PairedNoiseSim {
         #[arg(long, default_value_t = 2000)]
@@ -679,6 +688,38 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag noisy-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::JudgeDriftSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::judgedrift::judge_drift_sim(
+                releases,
+                seed,
+                &[0.0, 0.005, 0.01, 0.02],
+                1000,
+                0.1,
+                0.05,
+            );
+            let doc = serde_json::json!({
+                "false_block_rate_by_offset_sd": rep.false_block_rate_by_offset_sd,
+                "config": {"releases": rep.releases, "obs_per_arm": rep.obs_per_arm, "true_rate": rep.true_rate, "alpha": rep.alpha, "offset_sds": rep.offset_sds},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag judge-drift-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

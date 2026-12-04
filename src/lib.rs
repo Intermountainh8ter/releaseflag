@@ -25,6 +25,7 @@ pub mod exactnormal;
 pub mod mergesim;
 pub mod midp;
 pub mod missing;
+pub mod judgedrift;
 pub mod noisygate;
 pub mod pairednoise;
 pub mod oblivious;

@@ -237,3 +237,12 @@ arm of an unchanged release. In that simulation at e=0.05 the paired z gate's
 false-block rate was 0.0565 and the fixed-baseline z gate's was 0.994; at e=0.1
 they were 0.0625 and 1. Simulated labels only; see
 results/1732-paired-noise-sim.json.
+
+## Judge drift (judge-drift-sim)
+
+`releaseflag judge-drift-sim --releases 2000 --seed 7 --out results/1736-judge-drift-sim.json`
+simulates an unchanged release (true failure rate 0.1, 1000 trials per arm)
+where each judging run adds a per-run offset drawn from N(0, sd) to the observed
+failure rate. In that simulation at sd 0.01 the cross-day z gate (arms judged in
+different runs) falsely blocked 0.13 of releases and the same-run gate 0.049; at
+sd 0.02 they were 0.2335 and 0.048. See results/1736-judge-drift-sim.json.

@@ -1,0 +1,47 @@
+{
+  "config": {
+    "alpha": 0.05,
+    "obs_per_arm": 1000,
+    "offset_sds": [
+      0.0,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "releases": 2000,
+    "true_rate": 0.1
+  },
+  "false_block_rate_by_offset_sd": {
+    "sd_0": {
+      "cross_day_z": 0.0525,
+      "same_run_z": 0.044
+    },
+    "sd_0.005": {
+      "cross_day_z": 0.0645,
+      "same_run_z": 0.0535
+    },
+    "sd_0.01": {
+      "cross_day_z": 0.13,
+      "same_run_z": 0.049
+    },
+    "sd_0.02": {
+      "cross_day_z": 0.2335,
+      "same_run_z": 0.048
+    }
+  },
+  "provenance": {
+    "command": "releaseflag judge-drift-sim --releases 2000 --seed 7 --out results/1736-judge-drift-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T17:49:49Z",
+    "wall_s": 0.095948036
+  }
+}
