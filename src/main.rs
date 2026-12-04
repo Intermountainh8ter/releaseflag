@@ -188,6 +188,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a judge position bias: one-order ship gate vs both-orders-must-agree gate.
+    OrderBiasSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate symmetric label flipping on both arms: paired two-proportion z gate vs fixed-baseline z gate.
     PairedNoiseSim {
         #[arg(long, default_value_t = 2000)]
@@ -720,6 +729,38 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag judge-drift-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::OrderBiasSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::orderbias::order_bias_sim(
+                releases,
+                seed,
+                &[0.0, 0.05, 0.1, 0.15],
+                1000,
+                0.55,
+            );
+            let doc = serde_json::json!({
+                "false_ship_rate_one_order_by_bias": rep.false_ship_rate_one_order_by_bias,
+                "false_ship_rate_both_orders_by_bias": rep.false_ship_rate_both_orders_by_bias,
+                "config": {"releases": rep.releases, "comparisons_per_order": rep.comparisons_per_order, "ship_threshold": rep.ship_threshold, "biases": rep.biases},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag order-bias-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

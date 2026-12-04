@@ -405,3 +405,25 @@ same_run_z rate at sd 0.01 outside 0.03 to 0.08.
 Result (judge-drift-sim): at sd 0.01 the cross-day z gate falsely blocked 0.13
 of unchanged releases and the same-run gate 0.049, so the hypothesis held. At
 sd 0 they were 0.0525 and 0.044. See results/1736-judge-drift-sim.json.
+
+## 2026-12-04T18:14:42Z order-bias-sim proposal:a9e9333d0db875c4cc2eab09130b16bde498673f3302bfa74fb85334ab39db8f
+
+Hypothesis: in a seeded SIMULATION (2000 releases, seed 7, 1000 comparisons per
+order per release, true quality gap zero), a pairwise judge prefers the first
+slot with win probability 0.5 + bias. The one-order gate always presents the
+candidate first and ships if the candidate win rate is at least 0.55. The
+both-orders gate also presents the candidate second (win probability 0.5 - bias)
+and ships only if the win rate clears 0.55 in both orders. At bias 0.10 the
+one-order false-ship rate is at least 0.30 and the both-orders false-ship rate
+is below 0.05. The shipped decision rule is unchanged.
+
+Metric: /false_ship_rate_one_order_by_bias/0.10.
+Expected: at least 0.30 (range 0.30 to 1.0); both-orders below 0.05.
+Falsifier: one-order false-ship rate at bias 0.10 below 0.30, or both-orders
+false-ship rate at bias 0.10 at or above 0.05, at seed 7.
+
+Result (order-bias-sim): at bias 0.10 the one-order gate falsely shipped 0.9995
+of zero-gap releases and the both-orders gate 0, so the hypothesis held. At
+bias 0 the one-order rate was 0.0005; at bias 0.05 it was 0.4885. This assumes a
+worst-case one-order gate (candidate always first). See
+results/1742-order-bias-sim.json.

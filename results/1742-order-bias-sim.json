@@ -1,0 +1,40 @@
+{
+  "config": {
+    "biases": [
+      0.0,
+      0.05,
+      0.1,
+      0.15
+    ],
+    "comparisons_per_order": 1000,
+    "releases": 2000,
+    "ship_threshold": 0.55
+  },
+  "false_ship_rate_both_orders_by_bias": {
+    "0.00": 0.0,
+    "0.05": 0.0,
+    "0.10": 0.0,
+    "0.15": 0.0
+  },
+  "false_ship_rate_one_order_by_bias": {
+    "0.00": 0.0005,
+    "0.05": 0.4885,
+    "0.10": 0.9995,
+    "0.15": 1.0
+  },
+  "provenance": {
+    "command": "releaseflag order-bias-sim --releases 2000 --seed 7 --out results/1742-order-bias-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T18:14:52Z",
+    "wall_s": 0.061863182
+  }
+}
