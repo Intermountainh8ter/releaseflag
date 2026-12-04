@@ -297,3 +297,27 @@ Result (tost-data-margin-sim): at 20 runs per arm the data-margin
 false-equivalent rate was 0.26535 against 0.0459 for the fixed margin, so the
 hypothesis held. At 3 and 5 runs per arm the data-margin rate was 0.0. See
 results/1705-tost-data-margin-sim.json.
+
+## 2026-12-04T15:39:53Z rowflip-gate-sim proposal:0b61439c8b6c2b0a12b28028102b70fdecc4c2e4d85977dc9b78df413f746d11
+
+Hypothesis: in a seeded SIMULATION (20000 releases, seed 7) of 60 tasks with
+per-task success probabilities drawn from Uniform(0.5,1.0), where 6 tasks drop
+by 0.3 in the candidate while the other 54 gain 0.05 (clamped to 1.0), and 8
+measured trials per task per arm, a gate that ships when the candidate's
+aggregate pass^3 estimate is at least the baseline's ships at least 50% of
+releases despite the true row regressions, and a gate that also blocks when more
+than 2 rows show a measured pass^3 drop of 0.25 or more ships strictly fewer of
+them. The shipped decision rule is unchanged.
+
+Metric: /gate/ship_rate_with_row_regression/aggregate_only.
+Expected: increases to at least 0.50 (range 0.5 to 1.0); the row-flip-budget
+rate is lower than the aggregate-only rate in the same file.
+Falsifier: an aggregate-only ship rate below 0.50 at seed 7 with 20000
+releases, or a row-flip-budget ship rate not strictly below the aggregate-only
+rate in the same results file.
+
+Result (rowflip-gate-sim): the aggregate-only ship rate was 0.84015 and the
+row-flip-budget ship rate was 0.0001, so the hypothesis held. The mean number
+of rows flagged per release was 12.10105, so at 8 trials per task the row rule
+is dominated by measurement noise on unchanged rows and blocks almost every
+release. See results/1713-rowflip-gate-sim.json.

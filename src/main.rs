@@ -188,6 +188,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate an aggregate-only pass^k release gate beside one with a per-row flip budget.
+    RowflipGateSim {
+        #[arg(long, default_value_t = 20000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Print the version banner and exit.
     Version,
 }
@@ -671,6 +680,28 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("cargo run --release --locked -q -- tost-data-margin-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::RowflipGateSim { releases, seed, out } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::rowflip::rowflip_gate_sim(releases, seed, 60, 6, 8, 3, 0.3, 0.05, 0.25, 2);
+            let doc = serde_json::json!({
+                "gate": {"ship_rate_with_row_regression": {"aggregate_only": rep.ship_rate_aggregate_only, "row_flip_budget": rep.ship_rate_row_budget}},
+                "mean_rows_flagged": rep.mean_rows_flagged,
+                "config": {"releases": rep.releases, "tasks": rep.tasks, "regressed_tasks": rep.regressed_tasks, "trials": rep.trials, "k": rep.k, "regress_drop": rep.regress_drop, "other_gain": rep.other_gain, "row_drop_threshold": rep.row_drop_threshold, "row_budget": rep.row_budget},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("cargo run --release --locked -q -- rowflip-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

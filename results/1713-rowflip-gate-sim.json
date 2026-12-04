@@ -1,0 +1,35 @@
+{
+  "config": {
+    "k": 3,
+    "other_gain": 0.05,
+    "regress_drop": 0.3,
+    "regressed_tasks": 6,
+    "releases": 20000,
+    "row_budget": 2,
+    "row_drop_threshold": 0.25,
+    "tasks": 60,
+    "trials": 8
+  },
+  "gate": {
+    "ship_rate_with_row_regression": {
+      "aggregate_only": 0.84015,
+      "row_flip_budget": 0.0001
+    }
+  },
+  "mean_rows_flagged": 12.10105,
+  "provenance": {
+    "command": "cargo run --release --locked -q -- rowflip-gate-sim --releases 20000 --seed 7 --out results/1713-rowflip-gate-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T15:40:00Z",
+    "wall_s": 0.08271368
+  }
+}

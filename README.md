@@ -202,3 +202,12 @@ runs per arm the naive "no significant Welch difference" rule falsely passed
 0.85825 of releases and a TOST gate 0.0023; TOST power at zero true gap with 5
 runs per arm was 0.0036. Source: `results/1700-tost-gate-sim.json`. Simulated
 data only; the shipped decision rule is unchanged.
+
+## rowflip-gate-sim
+
+Seeded simulation of an aggregate-only pass^3 gate against one with a per-row
+flip budget (60 tasks, 6 truly regressed, 8 trials per task). The aggregate-only
+gate shipped 0.84015 of releases despite the regressions; the row-flip-budget
+gate shipped 0.0001, with a mean of 12.10105 rows flagged per release, so the
+budget is noise-dominated at this trial count. See
+`results/1713-rowflip-gate-sim.json`.
