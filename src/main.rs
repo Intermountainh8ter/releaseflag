@@ -170,6 +170,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate symmetric label flipping on an unchanged release: false-block rate of the e-process and z gates.
+    NoisyGateSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a naive no-significant-difference rule beside a TOST non-inferiority gate.
     TostGateSim {
         #[arg(long, default_value_t = 20000)]
@@ -627,6 +636,40 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag eprocess-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::NoisyGateSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::noisygate::noisy_gate_sim(
+                releases,
+                seed,
+                &[0.0, 0.01, 0.02, 0.05, 0.1],
+                1000,
+                5,
+                0.1,
+                0.15,
+                0.05,
+            );
+            let doc = serde_json::json!({
+                "false_block_rate_by_flip": rep.false_block_rate_by_flip,
+                "config": {"releases": rep.releases, "obs_per_release": rep.obs_per_release, "looks": rep.looks, "baseline_rate": rep.baseline_rate, "alternative_rate": rep.alternative_rate, "alpha": rep.alpha, "flip_probabilities": rep.flip_probabilities},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag noisy-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

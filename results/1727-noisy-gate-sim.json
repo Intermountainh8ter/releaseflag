@@ -1,0 +1,54 @@
+{
+  "config": {
+    "alpha": 0.05,
+    "alternative_rate": 0.15,
+    "baseline_rate": 0.1,
+    "flip_probabilities": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "looks": 5,
+    "obs_per_release": 1000,
+    "releases": 2000
+  },
+  "false_block_rate_by_flip": {
+    "e_0": {
+      "eprocess": 0.0165,
+      "fixed_z": 0.05
+    },
+    "e_0.01": {
+      "eprocess": 0.058,
+      "fixed_z": 0.2225
+    },
+    "e_0.02": {
+      "eprocess": 0.1755,
+      "fixed_z": 0.512
+    },
+    "e_0.05": {
+      "eprocess": 0.8685,
+      "fixed_z": 0.9915
+    },
+    "e_0.1": {
+      "eprocess": 1.0,
+      "fixed_z": 1.0
+    }
+  },
+  "provenance": {
+    "command": "releaseflag noisy-gate-sim --releases 2000 --seed 7 --out results/1727-noisy-gate-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T16:56:51Z",
+    "wall_s": 0.073113031
+  }
+}

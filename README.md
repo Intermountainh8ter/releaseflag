@@ -220,3 +220,11 @@ aggregate-only gate 0.0213, with 9.6357 rows flagged per release on average.
 At 8 trials the row rule is noise-dominated. See
 `results/1714-cleanrelease-gate-sim.json`; reproduce with
 `cargo run --release --locked -q -- cleanrelease-gate-sim --releases 20000 --seed 7 --out results/1714-cleanrelease-gate-sim.json`.
+
+## Noisy labels (noisy-gate-sim)
+
+`releaseflag noisy-gate-sim --releases 2000 --seed 7 --out results/1727-noisy-gate-sim.json`
+flips each trial label with probability e on an unchanged release. In that
+simulation the e-process gate's false-block rate was 0.0165 at e=0, 0.058 at
+e=0.01 and 0.8685 at e=0.05; the fixed z gate's was 0.05, 0.2225 and 0.9915.
+Simulated labels only; see results/1727-noisy-gate-sim.json.

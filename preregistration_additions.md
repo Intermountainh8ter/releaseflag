@@ -342,3 +342,25 @@ Result (cleanrelease-gate-sim): on clean releases the row-flip-budget gate
 blocked 0.99765 and the aggregate-only gate blocked 0.0213, so the hypothesis
 held. The mean number of rows flagged per release was 9.6357 with no regressed
 task. See results/1714-cleanrelease-gate-sim.json.
+
+## 2026-12-04T16:56:28Z noisy-gate-sim proposal:94ec721bbf74253275173dcfa4a9e1f1fb68e65b337d25549f30a29db374bbb4
+
+Hypothesis: in a seeded SIMULATION (2000 releases, seed 7, 1000 labelled
+trials per release, true failure rate 0.10 on both arms, e-process alternative
+0.15, alpha 0.05, 5 equally spaced looks), symmetric label flipping with
+probability e=0.05 raises the e-process gate's false-block rate on an unchanged
+release from the e=0 baseline (0.0125 in results/1659) to at least 0.50, because
+the observed failure rate becomes 0.135 against a pre-registered baseline of
+0.10. The shipped decision rule is unchanged.
+
+Metric: /false_block_rate_by_flip/e_0.05/eprocess.
+Expected: increase to at least 0.50 (range 0.5 to 1.0).
+Falsifier: an e-process false-block rate at e=0.05 below 0.50 at seed 7, or an
+e=0 e-process rate above 0.05.
+
+Result (noisy-gate-sim): at e=0.05 the e-process gate falsely blocked 0.8685 of
+unchanged releases (fixed z gate 0.9915), so the hypothesis held. At e=0 the
+rates were 0.0165 (e-process) and 0.05 (fixed z), within the falsifier bound.
+At e=0.01 they were 0.058 and 0.2225. Observed failure rate at e=0.05 is 0.14
+(0.1 x 0.95 + 0.9 x 0.05), not 0.135 as written above. See
+results/1727-noisy-gate-sim.json.
