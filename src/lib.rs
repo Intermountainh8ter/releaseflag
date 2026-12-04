@@ -17,6 +17,7 @@
 //! worst gate decides" matches how real release reviews work and
 //! removes an incentive to tune the weights until the number flips.
 
+pub mod clusterpower;
 pub mod continuity;
 pub mod corrgate;
 pub mod defectgate;

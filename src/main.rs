@@ -188,6 +188,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate intra-session correlation: i.i.d.-variance z gate vs design-effect-adjusted z gate.
+    ClusterPowerSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a judge position bias: one-order ship gate vs both-orders-must-agree gate.
     OrderBiasSim {
         #[arg(long, default_value_t = 2000)]
@@ -729,6 +738,42 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag judge-drift-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::ClusterPowerSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::clusterpower::cluster_power_sim(
+                releases,
+                seed,
+                &[0.0, 0.1, 0.3, 0.5],
+                300,
+                20,
+                0.3,
+                1.645,
+            );
+            let doc = serde_json::json!({
+                "naive_false_block_rate_by_rho": rep.naive_false_block_rate_by_rho,
+                "adjusted_false_block_rate_by_rho": rep.adjusted_false_block_rate_by_rho,
+                "naive_power_by_rho": rep.naive_power_by_rho,
+                "adjusted_power_by_rho": rep.adjusted_power_by_rho,
+                "config": {"releases": rep.releases, "requests_per_arm": rep.requests_per_arm, "session_size": rep.session_size, "z_critical": rep.z_critical, "true_drop": rep.true_drop, "rhos": rep.rhos},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag cluster-power-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

@@ -246,3 +246,11 @@ where each judging run adds a per-run offset drawn from N(0, sd) to the observed
 failure rate. In that simulation at sd 0.01 the cross-day z gate (arms judged in
 different runs) falsely blocked 0.13 of releases and the same-run gate 0.049; at
 sd 0.02 they were 0.2335 and 0.048. See results/1736-judge-drift-sim.json.
+
+## cluster-power-sim
+
+`releaseflag cluster-power-sim --releases 2000 --seed 7 --out results/1745-cluster-power-sim.json`
+simulates canary and baseline judge scores in sessions of 20 (300 requests per
+arm). At intra-session correlation 0.3 an i.i.d.-variance z gate falsely blocked
+0.2545 of zero-drop releases (0.0475 at 0); the design-effect-adjusted gate
+0.0525. Simulation with a known rho; see `results/1745-cluster-power-sim.json`.

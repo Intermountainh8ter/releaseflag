@@ -427,3 +427,25 @@ of zero-gap releases and the both-orders gate 0, so the hypothesis held. At
 bias 0 the one-order rate was 0.0005; at bias 0.05 it was 0.4885. This assumes a
 worst-case one-order gate (candidate always first). See
 results/1742-order-bias-sim.json.
+
+## 2026-12-04T18:31:32Z cluster-power-sim proposal:2e3a57da19df397d660bf122ad44a8c211ef0af6be233217558cde5a108d6a85
+
+Hypothesis: in a seeded SIMULATION (2000 releases per cell, seed 7, 300
+requests per arm in sessions of 20, unit-variance judge scores with a shared
+session effect of variance rho, one-sided z gate at nominal 0.05 that treats
+requests as independent, true drop zero), the false-block rate at intra-session
+correlation rho 0.3 is at least 0.20, against about 0.05 at rho 0. A
+design-effect-adjusted gate (variance inflated by 1 + (m-1) rho, rho known) is
+reported alongside, with power at a true drop of 0.3. The shipped decision rule
+is unchanged.
+
+Metric: /naive_false_block_rate_by_rho/0.3.
+Expected: at least 0.20 (range 0.20 to 1.0); about 0.05 at rho 0.
+Falsifier: naive false-block rate at rho 0.3 below 0.20, or at rho 0 above
+0.08, at seed 7.
+
+Result (cluster-power-sim): at rho 0.3 the i.i.d.-variance gate falsely blocked
+0.2545 of zero-drop releases, against 0.0475 at rho 0, so the hypothesis held.
+The design-effect-adjusted gate falsely blocked 0.0525 at rho 0.3 and had power
+0.4385 at a true drop of 0.3 (naive 0.798, inflated by the false blocks). See
+results/1745-cluster-power-sim.json.

@@ -1,0 +1,54 @@
+{
+  "adjusted_false_block_rate_by_rho": {
+    "0": 0.0475,
+    "0.1": 0.055,
+    "0.3": 0.0525,
+    "0.5": 0.0505
+  },
+  "adjusted_power_by_rho": {
+    "0": 0.978,
+    "0.1": 0.692,
+    "0.3": 0.4385,
+    "0.5": 0.304
+  },
+  "config": {
+    "releases": 2000,
+    "requests_per_arm": 300,
+    "rhos": [
+      0.0,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "session_size": 20,
+    "true_drop": 0.3,
+    "z_critical": 1.645
+  },
+  "naive_false_block_rate_by_rho": {
+    "0": 0.0475,
+    "0.1": 0.1785,
+    "0.3": 0.2545,
+    "0.5": 0.315
+  },
+  "naive_power_by_rho": {
+    "0": 0.978,
+    "0.1": 0.8765,
+    "0.3": 0.798,
+    "0.5": 0.7345
+  },
+  "provenance": {
+    "command": "releaseflag cluster-power-sim --releases 2000 --seed 7 --out results/1745-cluster-power-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T18:31:41Z",
+    "wall_s": 0.304349314
+  }
+}
