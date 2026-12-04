@@ -321,3 +321,24 @@ row-flip-budget ship rate was 0.0001, so the hypothesis held. The mean number
 of rows flagged per release was 12.10105, so at 8 trials per task the row rule
 is dominated by measurement noise on unchanged rows and blocks almost every
 release. See results/1713-rowflip-gate-sim.json.
+
+## 2026-12-04T15:48:28Z cleanrelease-gate-sim proposal:77ed7ac82017319b2f5bc07fca1e34b6976055be3f895f0361bab6151815b17b
+
+Hypothesis: in a seeded SIMULATION (20000 releases, seed 7) of the 1713
+configuration (60 tasks, 8 trials per task per arm, k=3, row drop threshold
+0.25, row budget 2) with zero regressed tasks (every task gains 0.05, clamped
+to 1.0), the row-flip gate blocks at least half of these clean releases because
+sampling noise alone flags more than 2 rows, while the aggregate-only gate
+blocks few. The shipped decision rule is unchanged.
+
+Metric: /arms/clean_release/block_rate (with sub-keys aggregate_only and
+row_flip_budget; the pre-registered pointer /arms/clean_release/block_rate is
+the row-flip-gate value, so block_rate is an object holding both).
+Expected: row-flip block rate at least 0.50 (range 0.5 to 1.0), well above the
+aggregate-only rate.
+Falsifier: a row-flip-gate block rate on clean releases below 0.10.
+
+Result (cleanrelease-gate-sim): on clean releases the row-flip-budget gate
+blocked 0.99765 and the aggregate-only gate blocked 0.0213, so the hypothesis
+held. The mean number of rows flagged per release was 9.6357 with no regressed
+task. See results/1714-cleanrelease-gate-sim.json.

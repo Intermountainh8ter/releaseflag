@@ -211,3 +211,12 @@ gate shipped 0.84015 of releases despite the regressions; the row-flip-budget
 gate shipped 0.0001, with a mean of 12.10105 rows flagged per release, so the
 budget is noise-dominated at this trial count. See
 `results/1713-rowflip-gate-sim.json`.
+
+## Clean-release arm of the row-flip gate (simulation)
+
+In a seeded simulation with no regressed task (20000 releases, 60 tasks,
+8 trials, k=3), the row-flip-budget gate blocked 0.99765 of releases and the
+aggregate-only gate 0.0213, with 9.6357 rows flagged per release on average.
+At 8 trials the row rule is noise-dominated. See
+`results/1714-cleanrelease-gate-sim.json`; reproduce with
+`cargo run --release --locked -q -- cleanrelease-gate-sim --releases 20000 --seed 7 --out results/1714-cleanrelease-gate-sim.json`.

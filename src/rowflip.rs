@@ -106,9 +106,50 @@ pub fn rowflip_gate_sim(
     }
 }
 
+#[derive(Debug, Serialize)]
+pub struct CleanReleaseReport {
+    pub block_rate_aggregate_only: f64,
+    pub block_rate_row_budget: f64,
+    pub mean_rows_flagged: f64,
+}
+
+/// Clean release: no regressed task, every task gains `gain`. Block = not shipped.
+#[allow(clippy::too_many_arguments)]
+pub fn cleanrelease_gate_sim(
+    releases: u32,
+    seed: u64,
+    tasks: u32,
+    trials: u32,
+    k: u32,
+    gain: f64,
+    row_threshold: f64,
+    row_budget: u32,
+) -> CleanReleaseReport {
+    let r = rowflip_gate_sim(releases, seed, tasks, 0, trials, k, 0.0, gain, row_threshold, row_budget);
+    CleanReleaseReport {
+        block_rate_aggregate_only: 1.0 - r.ship_rate_aggregate_only,
+        block_rate_row_budget: 1.0 - r.ship_rate_row_budget,
+        mean_rows_flagged: r.mean_rows_flagged,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clean_release_row_gate_blocks_at_least_as_much() {
+        let r = cleanrelease_gate_sim(300, 3, 60, 8, 3, 0.05, 0.25, 2);
+        assert!(r.block_rate_row_budget >= r.block_rate_aggregate_only);
+        assert!((0.0..=1.0).contains(&r.block_rate_row_budget));
+    }
+
+    #[test]
+    fn clean_release_deterministic() {
+        let a = cleanrelease_gate_sim(200, 7, 60, 8, 3, 0.05, 0.25, 2);
+        let b = cleanrelease_gate_sim(200, 7, 60, 8, 3, 0.05, 0.25, 2);
+        assert_eq!(a.block_rate_row_budget, b.block_rate_row_budget);
+    }
 
     #[test]
     fn pass_hat_k_values() {

@@ -197,6 +197,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate the row-flip gate on clean releases (no regressed rows).
+    CleanreleaseGateSim {
+        #[arg(long, default_value_t = 20000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Print the version banner and exit.
     Version,
 }
@@ -702,6 +711,28 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("cargo run --release --locked -q -- rowflip-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::CleanreleaseGateSim { releases, seed, out } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::rowflip::cleanrelease_gate_sim(releases, seed, 60, 8, 3, 0.05, 0.25, 2);
+            let doc = serde_json::json!({
+                "arms": {"clean_release": {"block_rate": rep.block_rate_row_budget, "block_rate_aggregate_only": rep.block_rate_aggregate_only, "block_rate_row_flip_budget": rep.block_rate_row_budget}},
+                "mean_rows_flagged": rep.mean_rows_flagged,
+                "config": {"releases": releases, "tasks": 60, "regressed_tasks": 0, "trials": 8, "k": 3, "other_gain": 0.05, "row_drop_threshold": 0.25, "row_budget": 2},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("cargo run --release --locked -q -- cleanrelease-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

@@ -1,0 +1,35 @@
+{
+  "arms": {
+    "clean_release": {
+      "block_rate": 0.99765,
+      "block_rate_aggregate_only": 0.021299999999999986,
+      "block_rate_row_flip_budget": 0.99765
+    }
+  },
+  "config": {
+    "k": 3,
+    "other_gain": 0.05,
+    "regressed_tasks": 0,
+    "releases": 20000,
+    "row_budget": 2,
+    "row_drop_threshold": 0.25,
+    "tasks": 60,
+    "trials": 8
+  },
+  "mean_rows_flagged": 9.6357,
+  "provenance": {
+    "command": "cargo run --release --locked -q -- cleanrelease-gate-sim --releases 20000 --seed 7 --out results/1714-cleanrelease-gate-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T15:48:34Z",
+    "wall_s": 0.09666552
+  }
+}
