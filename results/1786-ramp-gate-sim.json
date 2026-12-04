@@ -1,0 +1,65 @@
+{
+  "config": {
+    "baseline_rate": 0.06,
+    "deltas": [
+      0.0,
+      0.02,
+      0.04
+    ],
+    "releases": 2000,
+    "requests_at_full_traffic": 20000,
+    "stages": [
+      0.01,
+      0.05,
+      0.25,
+      1.0
+    ],
+    "z_critical": 2.2414026934081672
+  },
+  "first_block_share_by_stage": {
+    "0.00": {
+      "1": 0.0155,
+      "2": 0.015,
+      "3": 0.018,
+      "4": 0.012
+    },
+    "0.02": {
+      "1": 0.1695,
+      "2": 0.543,
+      "3": 0.2875,
+      "4": 0.0
+    },
+    "0.04": {
+      "1": 0.5485,
+      "2": 0.447,
+      "3": 0.0045,
+      "4": 0.0
+    }
+  },
+  "provenance": {
+    "command": "releaseflag ramp-gate-sim --releases 2000 --seed 7 --out results/1786-ramp-gate-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T21:52:36Z",
+    "wall_s": 0.163573662
+  },
+  "summary": {
+    "mean_cumulative_exposure_at_detection_delta_0.00": 0.3695041322314052,
+    "mean_cumulative_exposure_at_detection_delta_0.02": 0.12340000000000093,
+    "mean_cumulative_exposure_at_detection_delta_0.04": 0.03370000000000024,
+    "share_caught_any_stage_delta_0.00": 0.0605,
+    "share_caught_any_stage_delta_0.02": 1.0,
+    "share_caught_any_stage_delta_0.04": 1.0,
+    "share_caught_before_25pct_exposure_delta_0.00": 0.0305,
+    "share_caught_before_25pct_exposure_delta_0.02": 0.7125,
+    "share_caught_before_25pct_exposure_delta_0.04": 0.9955
+  }
+}

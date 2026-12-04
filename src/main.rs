@@ -215,6 +215,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a 1%/5%/25%/100% staged canary with a per-stage z gate: share of regressions caught before 25% exposure.
+    RampGateSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a judge position bias: one-order ship gate vs both-orders-must-agree gate.
     OrderBiasSim {
         #[arg(long, default_value_t = 2000)]
@@ -856,6 +865,38 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag judge-kappa-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::RampGateSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::rampgate::ramp_gate_sim(
+                releases,
+                seed,
+                &[0.0, 0.02, 0.04],
+                20000,
+                0.06,
+            );
+            let doc = serde_json::json!({
+                "summary": rep.summary,
+                "first_block_share_by_stage": rep.first_block_share_by_stage,
+                "config": {"releases": rep.releases, "requests_at_full_traffic": rep.requests_at_full_traffic, "baseline_rate": rep.baseline_rate, "z_critical": rep.z_critical, "deltas": rep.deltas, "stages": releaseflag::rampgate::STAGES},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag ramp-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

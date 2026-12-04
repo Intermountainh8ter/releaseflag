@@ -493,3 +493,25 @@ Result (judge-kappa-sim): the paired judge-flag gate false-passed 0.8465 of
 2000 releases at kappa 0.13 and 0.138 at kappa 0.8, and the true-label oracle
 gate false-passed at most 0.047 across all four kappas, so the hypothesis
 held. See results/1780-judge-kappa-sim.json.
+
+## 2026-12-04T21:50:00Z ramp-gate-sim proposal:37df9661ee0790167509d67f3683d9c67a445242fa099714eaaa9d3be8b10c1e
+
+Hypothesis: in a seeded SIMULATION (2000 releases per cell, seed 7, 20000
+requests per release at 100% traffic, baseline failure rate 0.06 known,
+staged ramp 1%/5%/25%/100% with fresh requests per stage, per-stage one-sided
+z gate at 0.05 split over four stages), a true regression of +0.04 absolute is
+caught before 25% exposure (at the 1% or 5% stage) in at least 0.95 of
+releases, a +0.02 regression in between 0.50 and 0.85 of releases, and a null
+release is falsely blocked in at most 0.05 of releases. The shipped decision
+rule is unchanged.
+
+Metric: /summary/share_caught_before_25pct_exposure_delta_0.04.
+Expected: at least 0.95 (range 0.95 to 1.0).
+Falsifier: share caught before 25% exposure at +0.04 below 0.95, or at +0.02
+outside 0.50 to 0.85, or null false-block above 0.05, at seed 7.
+
+Result (ramp-gate-sim): at +0.04 the share caught before 25% exposure was
+0.9955 and at +0.02 it was 0.7125, both inside the stated ranges, but the null
+release was falsely blocked at some stage in 0.0605 of 2000 releases, above
+the 0.05 bound, so the falsifier fired and the hypothesis is refuted on the
+null false-block clause. See results/1786-ramp-gate-sim.json.

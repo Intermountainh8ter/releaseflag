@@ -264,3 +264,11 @@ false-passed the regression in 0.8465 of 2000 releases at kappa 0.13 and 0.138
 at kappa 0.8; the same gate on true labels false-passed at most 0.047. Seeded
 simulation, not a measurement of any real judge. See
 `results/1780-judge-kappa-sim.json`.
+
+`releaseflag ramp-gate-sim` runs a seeded 1%/5%/25%/100% staged canary with a
+per-stage one-sided z gate (Bonferroni over four stages, z_critical 2.2414).
+In the seed-7 run a +0.04 regression was caught before 25% exposure in 0.9955
+of 2000 releases and a +0.02 regression in 0.7125, while a null release was
+falsely blocked in 0.0605 of releases, above the pre-registered 0.05 bound
+(the z approximation at the 1% stage, 200 requests, is the likely cause; not
+tested here). See `results/1786-ramp-gate-sim.json`.
