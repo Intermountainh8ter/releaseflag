@@ -1,0 +1,49 @@
+{
+  "peeking": {
+    "baseline_rate": 0.1,
+    "bonferroni_gate": {
+      "false_block_rate": {
+        "looks_1": 0.0545,
+        "looks_10": 0.0385,
+        "looks_2": 0.042,
+        "looks_20": 0.0325,
+        "looks_5": 0.0425
+      },
+      "false_block_rate_at_looks_5": 0.0425
+    },
+    "fixed_gate": {
+      "false_block_rate": {
+        "looks_1": 0.0545,
+        "looks_10": 0.1945,
+        "looks_2": 0.082,
+        "looks_20": 0.232,
+        "looks_5": 0.151
+      },
+      "false_block_rate_at_looks_5": 0.151
+    },
+    "look_counts": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "obs_per_release": 1000,
+    "releases": 2000
+  },
+  "provenance": {
+    "command": "releaseflag peeking-gate-sim --releases 2000 --seed 7 --out results/1657-peeking-gate-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T10:26:08Z",
+    "wall_s": 0.014209473
+  }
+}

@@ -180,3 +180,16 @@ rate is 0.332 at rho=0.5 and 0.577 at rho=0 (independent), from
 `results/1271-corr-gate-sim.json`. The shipped decision rule is unchanged.
 
 Reproduce: `cargo run --release --locked -q -- corr-gate-sim --runs 1000 --seed 7 --out results/1271-corr-gate-sim.json`
+
+## Peeking gate simulation (iter 1657)
+
+`releaseflag peeking-gate-sim --releases 2000 --seed 7 --out results/1657-peeking-gate-sim.json`
+simulates a one-sided z gate on a failure rate (baseline 0.1, 1000
+observations per release, critical value 1.645) under a true null, checked at
+k equally spaced looks. Pre-registered expectation: 5-look false-block rate
+between 0.065 and 0.115. Measured
+(`results/1657-peeking-gate-sim.json#/peeking/fixed_gate/false_block_rate_at_looks_5`):
+0.151, so the pre-registered range is refuted (the inflation is larger than
+predicted). Single look: 0.0545; 20 looks: 0.232. The Bonferroni-split arm
+gives 0.0425 at 5 looks, within the predicted bound of 0.06. Simulation only;
+the shipped decision rule is unchanged.

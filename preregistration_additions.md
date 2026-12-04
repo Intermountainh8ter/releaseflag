@@ -205,3 +205,25 @@ Expected: near 0, range -0.06 to 0.06.
 Falsifier: a Youden J at 8 oblivious gates outside -0.06 to 0.06 on seed 7
 with 2000 releases, or a catch rate more than 0.06 away from the false-block
 rate in the same run.
+
+## 2026-12-04T10:22:40Z peeking-gate-sim proposal:e477fb17aeaf50843d3da5209d7d82873ae960a04b2850c066db9ac9a1354528
+
+Hypothesis: on 2000 seeded SIMULATED releases whose true failure rate equals
+the baseline 0.1 (so every block is a false block), with 1000 observations per
+release and a one-sided normal-approximation z gate at critical value 1.645,
+blocking if any of 5 equally spaced looks rejects inflates the false-block
+rate to between 0.065 and 0.115, at least 0.02 above the single-look rate in
+the same run; splitting alpha as 0.05/5 per look brings the 5-look rate back
+to at most 0.06. The shipped decision rule is unchanged.
+
+Metric: /peeking/fixed_gate/false_block_rate_at_looks_5.
+Expected: increases to between 0.065 and 0.115, at least 0.02 above the
+1-look rate.
+Falsifier: a 5-look false-block rate outside 0.065 to 0.115 on seed 7 with
+2000 releases, a gap to the 1-look rate smaller than 0.02, or a
+Bonferroni-split 5-look rate above 0.06.
+
+Result (peeking-gate-sim): 5-look false-block rate 0.151, outside the
+pre-registered 0.065 to 0.115, so the range hypothesis is refuted; the gap to
+the 1-look rate (0.0545) and the Bonferroni 5-look rate (0.0425) were as
+predicted. See results/1657-peeking-gate-sim.json.
