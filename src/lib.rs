@@ -26,6 +26,7 @@ pub mod mergesim;
 pub mod midp;
 pub mod missing;
 pub mod noisygate;
+pub mod pairednoise;
 pub mod oblivious;
 pub mod peeking;
 pub mod retrygate;

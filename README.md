@@ -228,3 +228,12 @@ flips each trial label with probability e on an unchanged release. In that
 simulation the e-process gate's false-block rate was 0.0165 at e=0, 0.058 at
 e=0.01 and 0.8685 at e=0.05; the fixed z gate's was 0.05, 0.2225 and 0.9915.
 Simulated labels only; see results/1727-noisy-gate-sim.json.
+
+## Paired noise (paired-noise-sim)
+
+`releaseflag paired-noise-sim --releases 2000 --seed 7 --out results/1732-paired-noise-sim.json`
+applies the same label flip to a re-measured baseline arm and the candidate
+arm of an unchanged release. In that simulation at e=0.05 the paired z gate's
+false-block rate was 0.0565 and the fixed-baseline z gate's was 0.994; at e=0.1
+they were 0.0625 and 1. Simulated labels only; see
+results/1732-paired-noise-sim.json.

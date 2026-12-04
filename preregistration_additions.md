@@ -364,3 +364,24 @@ rates were 0.0165 (e-process) and 0.05 (fixed z), within the falsifier bound.
 At e=0.01 they were 0.058 and 0.2225. Observed failure rate at e=0.05 is 0.14
 (0.1 x 0.95 + 0.9 x 0.05), not 0.135 as written above. See
 results/1727-noisy-gate-sim.json.
+
+## 2026-12-04T17:31:03Z paired-noise-sim proposal:4dd7e65ed46d92e028137bb89063069fee1bd64bc76bb0d3a59d92b029464e32
+
+Hypothesis: in a seeded SIMULATION (2000 releases, seed 7, 1000 labelled
+trials per arm, true failure rate 0.10 on both arms, one-sided alpha 0.05, one
+final look), the same symmetric label flip with probability e is applied to a
+re-measured baseline arm and to the candidate arm. At e=0.05 the paired
+two-proportion z gate falsely blocks an unchanged release at a rate between 0.03
+and 0.08, because the flip shifts both arms equally, whereas the fixed-baseline
+z gate (0.9915 in results/1727-noisy-gate-sim.json) stays above 0.90. The shipped
+decision rule is unchanged.
+
+Metric: /false_block_rate_by_flip/e_0.05/paired_z.
+Expected: between 0.03 and 0.08.
+Falsifier: a paired_z false-block rate at e=0.05 outside 0.03 to 0.08 at seed 7,
+or a fixed-baseline z rate at e=0.05 below 0.90.
+
+Result (paired-noise-sim): at e=0.05 the paired z gate falsely blocked 0.0565 of
+unchanged releases and the fixed-baseline z gate 0.994, so the hypothesis held.
+At e=0 the rates were 0.0505 (paired) and 0.054 (fixed); at e=0.1 they were
+0.0625 and 1. See results/1732-paired-noise-sim.json.

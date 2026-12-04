@@ -1,0 +1,52 @@
+{
+  "config": {
+    "alpha": 0.05,
+    "flip_probabilities": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "obs_per_arm": 1000,
+    "releases": 2000,
+    "true_rate": 0.1
+  },
+  "false_block_rate_by_flip": {
+    "e_0": {
+      "fixed_z": 0.054,
+      "paired_z": 0.0505
+    },
+    "e_0.01": {
+      "fixed_z": 0.225,
+      "paired_z": 0.0425
+    },
+    "e_0.02": {
+      "fixed_z": 0.4985,
+      "paired_z": 0.055
+    },
+    "e_0.05": {
+      "fixed_z": 0.994,
+      "paired_z": 0.0565
+    },
+    "e_0.1": {
+      "fixed_z": 1.0,
+      "paired_z": 0.0625
+    }
+  },
+  "provenance": {
+    "command": "releaseflag paired-noise-sim --releases 2000 --seed 7 --out results/1732-paired-noise-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T17:31:11Z",
+    "wall_s": 0.094680148
+  }
+}
