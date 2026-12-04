@@ -1,0 +1,38 @@
+{
+  "config": {
+    "calibration_items": 500,
+    "canary_requests": 300,
+    "fpr": 0.1,
+    "limit": 0.06,
+    "releases": 2000,
+    "tpr": 0.9,
+    "true_rate": 0.06,
+    "z_critical": 1.645
+  },
+  "corrected_type1_by_calibration_items": {
+    "100": 0.0915,
+    "1000": 0.046,
+    "250": 0.0665,
+    "4000": 0.0415,
+    "500": 0.06
+  },
+  "provenance": {
+    "command": "releaseflag judge-correct-sim --releases 2000 --seed 7 --out results/1749-judge-correct-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T18:46:29Z",
+    "wall_s": 0.611421385
+  },
+  "summary": {
+    "corrected_gate_type1_error": 0.06,
+    "raw_gate_type1_error": 1.0
+  }
+}

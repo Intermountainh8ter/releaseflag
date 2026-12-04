@@ -197,6 +197,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a judge with stated TPR/FPR: raw-rate gate vs Rogan-Gladen corrected gate.
+    JudgeCorrectSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a judge position bias: one-order ship gate vs both-orders-must-agree gate.
     OrderBiasSim {
         #[arg(long, default_value_t = 2000)]
@@ -774,6 +783,37 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag cluster-power-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::JudgeCorrectSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::judgecorrect::judge_correct_sim(
+                releases, seed, 300, 0.06, 0.9, 0.1, 1.645, 500, &[100, 250, 500, 1000, 4000],
+            );
+            let doc = serde_json::json!({
+                "summary": {
+                    "raw_gate_type1_error": rep.raw_gate_type1_error,
+                    "corrected_gate_type1_error": rep.corrected_gate_type1_error,
+                },
+                "corrected_type1_by_calibration_items": rep.corrected_type1_by_calibration_items,
+                "config": {"releases": rep.releases, "canary_requests": rep.canary_requests, "true_rate": rep.true_rate, "limit": rep.limit, "tpr": rep.tpr, "fpr": rep.fpr, "z_critical": rep.z_critical, "calibration_items": rep.calibration_items},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag judge-correct-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

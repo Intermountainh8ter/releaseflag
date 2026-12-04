@@ -26,6 +26,7 @@ pub mod exactnormal;
 pub mod mergesim;
 pub mod midp;
 pub mod missing;
+pub mod judgecorrect;
 pub mod judgedrift;
 pub mod orderbias;
 pub mod noisygate;

@@ -449,3 +449,26 @@ Result (cluster-power-sim): at rho 0.3 the i.i.d.-variance gate falsely blocked
 The design-effect-adjusted gate falsely blocked 0.0525 at rho 0.3 and had power
 0.4385 at a true drop of 0.3 (naive 0.798, inflated by the false blocks). See
 results/1745-cluster-power-sim.json.
+
+## 2026-12-04T18:46:24Z judge-correct-sim proposal:ecb3e74f19cbbf618a7b45835949e921b654a733a5148baa2f130438e51a2acc
+
+Hypothesis: in a seeded SIMULATION (2000 releases, seed 7, 300 canary requests,
+true canary failure rate 0.06 equal to the limit, judge TPR 0.90 and FPR 0.10),
+a gate that blocks when the raw judge-flagged rate exceeds the limit by a
+one-sided z of 1.645 has a type-I error of at least 0.50. A Rogan-Gladen
+corrected gate (TPR and FPR estimated on a calibration set of 500 labelled
+items, 250 true failures and 250 true passes; delta-method variance including
+calibration error) holds type-I error between 0.02 and 0.08. A sweep over
+calibration set size is reported alongside. The shipped decision rule is
+unchanged.
+
+Metric: /summary/raw_gate_type1_error.
+Expected: at least 0.50 (range 0.5 to 1.0); corrected gate in 0.02 to 0.08
+(/summary/corrected_gate_type1_error).
+Falsifier: raw-gate type-I error below 0.50, or corrected-gate type-I error
+outside 0.02 to 0.08 at 500 calibration items, at seed 7.
+
+Result (judge-correct-sim): the raw-rate gate falsely blocked 1.0 of 2000
+releases at a true rate equal to the limit (judge TPR 0.9, FPR 0.1), and the
+Rogan-Gladen corrected gate with 500 calibration items falsely blocked 0.06, so
+the hypothesis held. See results/1749-judge-correct-sim.json.
