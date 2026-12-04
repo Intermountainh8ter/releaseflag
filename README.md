@@ -254,3 +254,13 @@ simulates canary and baseline judge scores in sessions of 20 (300 requests per
 arm). At intra-session correlation 0.3 an i.i.d.-variance z gate falsely blocked
 0.2545 of zero-drop releases (0.0475 at 0); the design-effect-adjusted gate
 0.0525. Simulation with a known rho; see `results/1745-cluster-power-sim.json`.
+
+## Judge agreement vs false-pass rate (simulation)
+
+`releaseflag judge-kappa-sim` sweeps a symmetric judge so Cohen's kappa against
+the true verdict is 0.13, 0.3, 0.5 and 0.8, with a real regression (true failure
+rate 0.06 to 0.10, 1000 requests per arm). A paired z gate on judge flags
+false-passed the regression in 0.8465 of 2000 releases at kappa 0.13 and 0.138
+at kappa 0.8; the same gate on true labels false-passed at most 0.047. Seeded
+simulation, not a measurement of any real judge. See
+`results/1780-judge-kappa-sim.json`.

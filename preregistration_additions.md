@@ -472,3 +472,24 @@ Result (judge-correct-sim): the raw-rate gate falsely blocked 1.0 of 2000
 releases at a true rate equal to the limit (judge TPR 0.9, FPR 0.1), and the
 Rogan-Gladen corrected gate with 500 calibration items falsely blocked 0.06, so
 the hypothesis held. See results/1749-judge-correct-sim.json.
+
+## 2026-12-04T21:15:20Z judge-kappa-sim proposal:928f28c2ac064a5623ea4f432392eaac483fdc84240f45c1ba1f1309b98e4fe8
+
+Hypothesis: in a seeded SIMULATION (2000 releases per cell, seed 7, 1000
+requests per arm, baseline true failure rate 0.06, candidate true rate 0.10,
+symmetric judge with TPR = TNR swept so Cohen's kappa against true labels is
+0.13, 0.3, 0.5, 0.8 at pooled prevalence 0.08, one-sided two-proportion z gate
+at 0.05 on judge flags), the false-pass rate (a real regression not blocked) is
+at least 0.80 at kappa 0.13 and at most 0.40 at kappa 0.8, while the
+true-label oracle gate false-passes below 0.15 regardless of kappa. The
+shipped decision rule is unchanged.
+
+Metric: /false_pass_rate_by_kappa/0.13/judge_paired.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: judge_paired false-pass rate at kappa 0.13 below 0.80, or at kappa
+0.8 above 0.40, or oracle gate false-pass at or above 0.15, at seed 7.
+
+Result (judge-kappa-sim): the paired judge-flag gate false-passed 0.8465 of
+2000 releases at kappa 0.13 and 0.138 at kappa 0.8, and the true-label oracle
+gate false-passed at most 0.047 across all four kappas, so the hypothesis
+held. See results/1780-judge-kappa-sim.json.

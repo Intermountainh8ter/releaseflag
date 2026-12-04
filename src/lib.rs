@@ -28,6 +28,7 @@ pub mod midp;
 pub mod missing;
 pub mod judgecorrect;
 pub mod judgedrift;
+pub mod judgekappa;
 pub mod orderbias;
 pub mod noisygate;
 pub mod pairednoise;

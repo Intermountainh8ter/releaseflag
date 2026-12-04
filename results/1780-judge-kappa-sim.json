@@ -1,0 +1,54 @@
+{
+  "accuracy_by_kappa": {
+    "0.13": 0.6683379604690673,
+    "0.30": 0.7963958267467595,
+    "0.50": 0.8862793572311496,
+    "0.80": 0.9657228017883754
+  },
+  "config": {
+    "baseline_rate": 0.06,
+    "candidate_rate": 0.1,
+    "kappas": [
+      0.13,
+      0.3,
+      0.5,
+      0.8
+    ],
+    "releases": 2000,
+    "requests_per_arm": 1000,
+    "z_critical": 1.645
+  },
+  "false_pass_rate_by_kappa": {
+    "0.13": {
+      "judge_paired": 0.8465,
+      "oracle": 0.0435
+    },
+    "0.30": {
+      "judge_paired": 0.6805,
+      "oracle": 0.047
+    },
+    "0.50": {
+      "judge_paired": 0.433,
+      "oracle": 0.046
+    },
+    "0.80": {
+      "judge_paired": 0.138,
+      "oracle": 0.0415
+    }
+  },
+  "provenance": {
+    "command": "releaseflag judge-kappa-sim --releases 2000 --seed 7 --out results/1780-judge-kappa-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T21:15:41Z",
+    "wall_s": 0.096139962
+  }
+}
