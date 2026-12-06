@@ -251,6 +251,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a fixed floor, a delta-over-baseline gate and a paired-rerun gate on a planted regression.
+    FixedFloorSim {
+        #[arg(long, default_value_t = 2000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a naive no-significant-difference rule beside a TOST non-inferiority gate.
     TostGateSim {
         #[arg(long, default_value_t = 20000)]
@@ -991,6 +1000,35 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag paired-noise-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::FixedFloorSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::fixedfloor::fixed_floor_sim(releases, seed);
+            let doc = serde_json::json!({
+                "gates": {
+                    "fixed_floor": rep.fixed_floor,
+                    "delta_baseline": rep.delta_baseline,
+                    "paired_rerun": rep.paired_rerun,
+                },
+                "config": {"releases": releases, "items_per_run": releaseflag::fixedfloor::ITEMS, "baseline_true_rate": releaseflag::fixedfloor::BASE_RATE, "fixed_floor": releaseflag::fixedfloor::FLOOR, "planted_drop": releaseflag::fixedfloor::DROP, "run_offset_sd_low": releaseflag::fixedfloor::SD_LOW, "run_offset_sd_high": releaseflag::fixedfloor::SD_HIGH},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag fixed-floor-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

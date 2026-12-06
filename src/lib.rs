@@ -22,6 +22,7 @@ pub mod continuity;
 pub mod corrgate;
 pub mod defectgate;
 pub mod eprocess;
+pub mod fixedfloor;
 pub mod exactnormal;
 pub mod mergesim;
 pub mod midp;

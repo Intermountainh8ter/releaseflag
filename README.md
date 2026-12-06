@@ -283,3 +283,12 @@ and 0.648 for a per-flag salt with FNV-1a; at 1% rollout FNV-1a is 0.146 and
 splitmix64 is 0.0415. The pre-registered splitmix64 range of 0.03 to 0.07
 held at all four percentages. See `results/2024-salt-corr-sim.json`.
 Reproduce: `cargo run --locked -q --release -- salt-corr-sim --pairs 2000 --seed 7 --out results/2024-salt-corr-sim.json`.
+
+## fixed-floor-sim (SIMULATED)
+
+`releaseflag fixed-floor-sim --releases 2000 --seed 7 --out results/2073-fixed-floor-sim.json`
+compares a fixed floor, a delta-over-baseline gate and a paired-rerun gate on a
+planted 0.05 drop. At high noise the fixed floor passed the regression in 0.5375
+of releases and the delta gate in 0.6685 (pre-registered under 0.40, so that
+clause is refuted). Fixed-floor false-blocks on unchanged releases were 0.0365
+at low noise and 0.102 at high noise. See `results/2073-fixed-floor-sim.json`.

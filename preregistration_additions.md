@@ -538,3 +538,31 @@ and 0.0415 at 50, 25, 5 and 1 percent, all inside 0.03 to 0.07; the shared
 salt rejected in 1.0 of pairs at every percentage; FNV-1a exceeded 0.07 at
 every percentage (0.146 at the lowest, 1 percent). The hypothesis held. See
 results/2024-salt-corr-sim.json.
+
+## 2026-12-06T08:22:30Z fixed-floor-sim proposal:e6ba8dd431cbb2fb4ba34d5da18462e1788107dec734b469c03d6b87d9067e12
+
+Hypothesis: in a seeded SIMULATION (seed 7, 2000 releases per cell, 200 eval
+items per run, baseline true pass rate 0.80, fixed floor 0.75, run-level offset
+drawn from N(0, sd) with sd 0.00 (low) and 0.03 (high)), a planted true drop of
+0.05 (true rate 0.75) is passed by the fixed-floor gate in between 0.40 and
+0.60 of releases at high noise; the delta-over-baseline gate with a shared-run
+baseline (one-sided alpha 0.05) passes it in under 0.40 at high noise; and on
+unchanged releases the fixed floor false-blocks under 0.05 at low noise but at
+least 0.01 at high noise. A third, paired-rerun gate (baseline measured in two
+independent runs, between-run variance estimated from their difference) is
+reported without a pre-registered range. The shipped decision rule is
+unchanged.
+
+Metric: /gates/fixed_floor/planted_regression_pass_rate_high_noise.
+Expected: within 0.40 to 0.60.
+Falsifier: a fixed-floor planted-regression pass rate at high noise outside
+0.40 to 0.60, or a delta-over-baseline pass rate of that regression at or
+above 0.40 at high noise, at seed 7.
+
+Result (fixed-floor-sim): the fixed floor passed the planted 0.05 regression in
+0.5375 of releases at high noise (inside 0.40 to 0.60) and false-blocked
+unchanged releases at 0.0365 (low noise) and 0.102 (high noise), both as
+predicted. The delta-over-baseline gate passed the planted regression in 0.6685
+of releases at high noise, at or above 0.40, so the falsifier fired and the
+hypothesis is refuted on the delta-gate clause. The paired-rerun gate passed it
+in 0.6975. See results/2073-fixed-floor-sim.json.

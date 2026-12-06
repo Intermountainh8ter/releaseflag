@@ -1,0 +1,46 @@
+{
+  "config": {
+    "baseline_true_rate": 0.8,
+    "fixed_floor": 0.75,
+    "items_per_run": 200,
+    "planted_drop": 0.05,
+    "releases": 2000,
+    "run_offset_sd_high": 0.03,
+    "run_offset_sd_low": 0.0
+  },
+  "gates": {
+    "delta_baseline": {
+      "planted_regression_pass_rate_high_noise": 0.6685,
+      "planted_regression_pass_rate_low_noise": 0.6595,
+      "unchanged_false_block_rate_high_noise": 0.04849999999999999,
+      "unchanged_false_block_rate_low_noise": 0.04500000000000004
+    },
+    "fixed_floor": {
+      "planted_regression_pass_rate_high_noise": 0.5375,
+      "planted_regression_pass_rate_low_noise": 0.5295,
+      "unchanged_false_block_rate_high_noise": 0.10199999999999998,
+      "unchanged_false_block_rate_low_noise": 0.03649999999999998
+    },
+    "paired_rerun": {
+      "planted_regression_pass_rate_high_noise": 0.6975,
+      "planted_regression_pass_rate_low_noise": 0.6665,
+      "unchanged_false_block_rate_high_noise": 0.07350000000000001,
+      "unchanged_false_block_rate_low_noise": 0.03849999999999998
+    }
+  },
+  "provenance": {
+    "command": "releaseflag fixed-floor-sim --releases 2000 --seed 7 --out results/2073-fixed-floor-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T08:22:39Z",
+    "wall_s": 0.036220818
+  }
+}
