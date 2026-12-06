@@ -1,0 +1,61 @@
+{
+  "config": {
+    "alpha": 0.05,
+    "drop_step": 0.005,
+    "replicates": 2000,
+    "target_power": 0.8
+  },
+  "grid": [
+    {
+      "discordant_share": 0.2,
+      "min_detectable_drop": 0.055,
+      "n": 500,
+      "rejection_rate": 0.8515
+    },
+    {
+      "discordant_share": 0.2,
+      "min_detectable_drop": 0.12,
+      "n": 100,
+      "rejection_rate": 0.831
+    },
+    {
+      "discordant_share": 0.1,
+      "min_detectable_drop": 0.04,
+      "n": 500,
+      "rejection_rate": 0.873
+    },
+    {
+      "discordant_share": 0.2,
+      "min_detectable_drop": 0.165,
+      "n": 50,
+      "rejection_rate": 0.813
+    },
+    {
+      "discordant_share": 0.2,
+      "min_detectable_drop": 0.085,
+      "n": 200,
+      "rejection_rate": 0.831
+    },
+    {
+      "discordant_share": 0.2,
+      "min_detectable_drop": 0.04,
+      "n": 1000,
+      "rejection_rate": 0.8615
+    }
+  ],
+  "provenance": {
+    "command": "releaseflag canary-mde --replicates 2000 --seed 7 --out results/2117-canary-mde.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T12:34:45Z",
+    "wall_s": 0.269241419
+  }
+}

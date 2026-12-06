@@ -590,3 +590,24 @@ passes into Holds at n=50 and 0.0 at n=800, where the two-way miss rate was
 0.073. Unchanged-release false-block rates were 0.0275, 0.0325, 0.03825, 0.04
 and 0.0475 for n=50 to 800, all under 0.05. All predictions held. See
 results/2090-canary-hold-sim.json.
+
+## 2026-12-06T12:34:30Z canary-mde proposal:148df940cbbd62b5f279fdf3cd6e1cb93f8a80e574c99308576b675819f65161
+
+Hypothesis: in a seeded SIMULATION (seed 7, 2000 replicates per cell, one-sided
+exact McNemar alpha 0.05, drop grid step 0.005, discordant share 0.20), the
+minimum detectable drop (smallest planted old-pass/new-fail drop rejected in at
+least 0.80 of replicates) at slice size n=500 lies between 0.045 and 0.07, the
+value at n=100 is at least twice the value at n=500, and at discordant share
+0.10 the value at n=500 is below the value at discordant share 0.20. The
+shipped decision rule is unchanged.
+
+Metric: /grid/0/min_detectable_drop (grid[0] is n=500, discordant share 0.20).
+Expected: within 0.045 to 0.07.
+Falsifier: min_detectable_drop at n=500, discordant share 0.20 outside 0.045 to
+0.07, or the n=100 value under twice the n=500 value, or the discordant 0.10
+value at n=500 not below the 0.20 value, at seed 7.
+
+Result (canary-mde): min_detectable_drop at n=500, discordant share 0.20 was
+0.055 (inside 0.045 to 0.07); at n=100 it was 0.12, over twice the n=500 value;
+at discordant share 0.10 and n=500 it was 0.04, below the 0.20 value. All
+predictions held. See results/2117-canary-mde.json.

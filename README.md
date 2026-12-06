@@ -292,3 +292,11 @@ planted 0.05 drop. At high noise the fixed floor passed the regression in 0.5375
 of releases and the delta gate in 0.6685 (pre-registered under 0.40, so that
 clause is refuted). Fixed-floor false-blocks on unchanged releases were 0.0365
 at low noise and 0.102 at high noise. See `results/2073-fixed-floor-sim.json`.
+
+## Canary minimum detectable drop (simulated)
+
+`releaseflag canary-mde` scans planted old-pass/new-fail drops for a one-sided
+exact McNemar canary (alpha 0.05, target power 0.8, seed 7, 2000 replicates). At
+discordant share 0.20 the smallest detectable drop was 0.055 at n=500 and 0.12
+at n=100; at discordant share 0.10 and n=500 it was 0.04. SIMULATED; see
+`results/2117-canary-mde.json`.
