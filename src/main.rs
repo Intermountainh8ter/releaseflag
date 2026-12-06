@@ -224,6 +224,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate assignment correlation between two percentage-rollout flags under three salt schemes.
+    SaltCorrSim {
+        #[arg(long, default_value_t = 2000)]
+        pairs: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a judge position bias: one-order ship gate vs both-orders-must-agree gate.
     OrderBiasSim {
         #[arg(long, default_value_t = 2000)]
@@ -897,6 +906,27 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag ramp-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::SaltCorrSim { pairs, seed, out } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let cells = releaseflag::saltcorr::salt_corr_sim(pairs, seed);
+            let doc = serde_json::json!({
+                "chi2_rejection_by_scheme": cells,
+                "config": {"pairs": pairs, "users": releaseflag::saltcorr::USERS, "chi2_critical_1df_05": releaseflag::saltcorr::CHI2_CRITICAL_1DF_05, "percentages": releaseflag::saltcorr::PERCENTAGES},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag salt-corr-sim --pairs {pairs} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

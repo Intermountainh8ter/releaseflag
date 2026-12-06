@@ -272,3 +272,14 @@ of 2000 releases and a +0.02 regression in 0.7125, while a null release was
 falsely blocked in 0.0605 of releases, above the pre-registered 0.05 bound
 (the z approximation at the 1% stage, 200 requests, is the likely cause; not
 tested here). See `results/1786-ramp-gate-sim.json`.
+
+## salt-corr-sim (iteration 2024)
+
+Seeded SIMULATION of assignment correlation between two percentage-rollout
+flags (2000 pairs per cell, 20000 sequential user IDs, seed 7, chi-squared
+critical value 3.841). Rejection share of independence at 50% rollout: 0.0515
+for a per-flag salt with a splitmix64-finalised hash, 1.0 for a shared salt,
+and 0.648 for a per-flag salt with FNV-1a; at 1% rollout FNV-1a is 0.146 and
+splitmix64 is 0.0415. The pre-registered splitmix64 range of 0.03 to 0.07
+held at all four percentages. See `results/2024-salt-corr-sim.json`.
+Reproduce: `cargo run --locked -q --release -- salt-corr-sim --pairs 2000 --seed 7 --out results/2024-salt-corr-sim.json`.

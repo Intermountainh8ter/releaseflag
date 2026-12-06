@@ -515,3 +515,26 @@ Result (ramp-gate-sim): at +0.04 the share caught before 25% exposure was
 release was falsely blocked at some stage in 0.0605 of 2000 releases, above
 the 0.05 bound, so the falsifier fired and the hypothesis is refuted on the
 null false-block clause. See results/1786-ramp-gate-sim.json.
+
+## 2026-12-06T04:28:26Z salt-corr-sim proposal:e43fece0051d22e7836452a7d03c547b276c9b9c317bf24e0edc8f11c04410f6
+
+Hypothesis: in a seeded SIMULATION (seed 7, 2000 flag pairs per cell, 20000
+sequential user IDs, 1-df chi-squared critical value 3.841 on the 2x2
+assignment table), a per-flag salt with a splitmix64-finalised hash rejects
+independence in between 0.03 and 0.07 of flag pairs at every rollout
+percentage (1, 5, 25, 50), a shared salt rejects in at least 0.99 of pairs at
+every percentage, and a per-flag salt with plain FNV-1a reduced mod 100
+rejects in more than 0.07 of pairs at at least one percentage. The shipped
+decision rule is unchanged.
+
+Metric: /chi2_rejection_by_scheme/0/rejection_share (splitmix64, 50% rollout).
+Expected: within 0.03 to 0.07.
+Falsifier: splitmix64 rejection share outside 0.03 to 0.07 at any percentage,
+or shared-salt share below 0.99 at any percentage, or FNV-1a share at or below
+0.07 at every percentage, at seed 7.
+
+Result (salt-corr-sim): splitmix64 rejection shares were 0.0515, 0.0525, 0.051
+and 0.0415 at 50, 25, 5 and 1 percent, all inside 0.03 to 0.07; the shared
+salt rejected in 1.0 of pairs at every percentage; FNV-1a exceeded 0.07 at
+every percentage (0.146 at the lowest, 1 percent). The hypothesis held. See
+results/2024-salt-corr-sim.json.

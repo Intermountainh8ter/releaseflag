@@ -1,0 +1,114 @@
+{
+  "chi2_rejection_by_scheme": [
+    {
+      "pairs": 2000,
+      "rejection_share": 0.0515,
+      "rejections": 103,
+      "rollout_pct": 50,
+      "scheme": "per_flag_salt_splitmix64"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.0525,
+      "rejections": 105,
+      "rollout_pct": 25,
+      "scheme": "per_flag_salt_splitmix64"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.051,
+      "rejections": 102,
+      "rollout_pct": 5,
+      "scheme": "per_flag_salt_splitmix64"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.0415,
+      "rejections": 83,
+      "rollout_pct": 1,
+      "scheme": "per_flag_salt_splitmix64"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 1.0,
+      "rejections": 2000,
+      "rollout_pct": 50,
+      "scheme": "shared_salt"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 1.0,
+      "rejections": 2000,
+      "rollout_pct": 25,
+      "scheme": "shared_salt"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 1.0,
+      "rejections": 2000,
+      "rollout_pct": 5,
+      "scheme": "shared_salt"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 1.0,
+      "rejections": 2000,
+      "rollout_pct": 1,
+      "scheme": "shared_salt"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.648,
+      "rejections": 1296,
+      "rollout_pct": 50,
+      "scheme": "per_flag_salt_fnv1a"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.6835,
+      "rejections": 1367,
+      "rollout_pct": 25,
+      "scheme": "per_flag_salt_fnv1a"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.4895,
+      "rejections": 979,
+      "rollout_pct": 5,
+      "scheme": "per_flag_salt_fnv1a"
+    },
+    {
+      "pairs": 2000,
+      "rejection_share": 0.146,
+      "rejections": 292,
+      "rollout_pct": 1,
+      "scheme": "per_flag_salt_fnv1a"
+    }
+  ],
+  "config": {
+    "chi2_critical_1df_05": 3.841,
+    "pairs": 2000,
+    "percentages": [
+      50,
+      25,
+      5,
+      1
+    ],
+    "users": 20000
+  },
+  "provenance": {
+    "command": "releaseflag salt-corr-sim --pairs 2000 --seed 7 --out results/2024-salt-corr-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T04:28:37Z",
+    "wall_s": 9.254922293
+  }
+}
