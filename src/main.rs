@@ -179,6 +179,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Simulate a fixed paired canary under a one-sided exact McNemar gate: two-way Pass/Block vs three-way gate with Hold below the 80%-power size.
+    CanaryHoldSim {
+        #[arg(long, default_value_t = 4000)]
+        releases: u32,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Simulate a per-run judge offset: cross-day z gate vs same-run re-scored z gate.
     JudgeDriftSim {
         #[arg(long, default_value_t = 2000)]
@@ -717,6 +726,38 @@ fn main() -> anyhow::Result<()> {
                     "started_at": started_at,
                     "seeds": [seed],
                     "command": format!("releaseflag eprocess-gate-sim --releases {releases} --seed {seed} --out {}", out.display()),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]
+                }
+            });
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")?;
+        }
+        Cmd::CanaryHoldSim {
+            releases,
+            seed,
+            out,
+        } => {
+            let started = std::time::Instant::now();
+            let started_at = chrono_free_now();
+            let rep = releaseflag::canaryhold::canary_hold_sim(
+                releases,
+                seed,
+                &[50, 100, 200, 400, 800],
+                0.20,
+                0.05,
+                0.05,
+            );
+            let doc = serde_json::json!({
+                "grid": rep.grid,
+                "config": {"releases": rep.releases, "discordant_share": rep.discordant_share, "true_drop": rep.true_drop, "alpha": rep.alpha, "required_n": rep.required_n},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": format!("releaseflag canary-hold-sim --releases {releases} --seed {seed} --out {}", out.display()),
                     "hardware": "cpu",
                     "wall_s": started.elapsed().as_secs_f64(),
                     "data_sources": [{"url": "seeded in-process simulation, no external data", "license": "MIT (in-repo)"}]

@@ -566,3 +566,27 @@ predicted. The delta-over-baseline gate passed the planted regression in 0.6685
 of releases at high noise, at or above 0.40, so the falsifier fired and the
 hypothesis is refuted on the delta-gate clause. The paired-rerun gate passed it
 in 0.6975. See results/2073-fixed-floor-sim.json.
+
+## 2026-12-06T09:47:02Z canary-hold-sim proposal:5f9e63e174d60afe28d2881d0a53110d966f9dc517284ae46a131fbb51e503f9
+
+Hypothesis: in a seeded SIMULATION (seed 7, 4000 releases per cell, discordant
+share 0.20, true drop 0.05 in the old-pass/new-fail direction, one-sided exact
+McNemar alpha 0.05), a two-way Pass/Block gate at canary size 50 passes the
+planted regression (miss rate) in 0.85 to 0.96 of releases; a three-way gate
+that holds when n is below the 80%-power size for the drop turns at least 0.80
+of those silent passes into Holds at n=50 and none at n=800 where the gate is
+resolved; unchanged releases are blocked in under 0.05 of cases at every n. The
+shipped decision rule is unchanged.
+
+Metric: /grid/0/miss_rate.
+Expected: within 0.85 to 0.96.
+Falsifier: a two-way miss rate at n=50 outside 0.85 to 0.96, or a three-way gate
+converting under 0.80 of n=50 silent passes to Hold, or an unchanged-release
+false-block rate of 0.05 or more at any n, at seed 7.
+
+Result (canary-hold-sim): the two-way miss rate at n=50 was 0.88825 (inside
+0.85 to 0.96). The three-way gate (required n 527) turned 1.0 of those silent
+passes into Holds at n=50 and 0.0 at n=800, where the two-way miss rate was
+0.073. Unchanged-release false-block rates were 0.0275, 0.0325, 0.03825, 0.04
+and 0.0475 for n=50 to 800, all under 0.05. All predictions held. See
+results/2090-canary-hold-sim.json.

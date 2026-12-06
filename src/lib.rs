@@ -34,6 +34,7 @@ pub mod rampgate;
 pub mod saltcorr;
 pub mod orderbias;
 pub mod noisygate;
+pub mod canaryhold;
 pub mod pairednoise;
 pub mod oblivious;
 pub mod peeking;

@@ -1,0 +1,76 @@
+{
+  "config": {
+    "alpha": 0.05,
+    "discordant_share": 0.2,
+    "releases": 4000,
+    "required_n": 527,
+    "true_drop": 0.05
+  },
+  "grid": [
+    {
+      "block_rate": 0.11175,
+      "false_block_rate": 0.0275,
+      "hold_share": 0.88825,
+      "miss_rate": 0.88825,
+      "n": 50,
+      "silent_pass_to_hold": 1.0,
+      "three_way_miss_rate": 0.0,
+      "unchanged_hold_share": 0.9725
+    },
+    {
+      "block_rate": 0.23875,
+      "false_block_rate": 0.0325,
+      "hold_share": 0.76125,
+      "miss_rate": 0.76125,
+      "n": 100,
+      "silent_pass_to_hold": 1.0,
+      "three_way_miss_rate": 0.0,
+      "unchanged_hold_share": 0.9675
+    },
+    {
+      "block_rate": 0.415,
+      "false_block_rate": 0.03825,
+      "hold_share": 0.585,
+      "miss_rate": 0.585,
+      "n": 200,
+      "silent_pass_to_hold": 1.0,
+      "three_way_miss_rate": 0.0,
+      "unchanged_hold_share": 0.96175
+    },
+    {
+      "block_rate": 0.69225,
+      "false_block_rate": 0.04,
+      "hold_share": 0.30775,
+      "miss_rate": 0.30775,
+      "n": 400,
+      "silent_pass_to_hold": 1.0,
+      "three_way_miss_rate": 0.0,
+      "unchanged_hold_share": 0.96
+    },
+    {
+      "block_rate": 0.927,
+      "false_block_rate": 0.0475,
+      "hold_share": 0.0,
+      "miss_rate": 0.073,
+      "n": 800,
+      "silent_pass_to_hold": 0.0,
+      "three_way_miss_rate": 0.073,
+      "unchanged_hold_share": 0.0
+    }
+  ],
+  "provenance": {
+    "command": "releaseflag canary-hold-sim --releases 4000 --seed 7 --out results/2090-canary-hold-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (in-repo)",
+        "url": "seeded in-process simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T09:47:19Z",
+    "wall_s": 0.658248423
+  }
+}
